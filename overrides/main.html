@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block extrahead %}
+{% set title = config.site_name if page.is_homepage else page.title ~ " - " ~ config.site_name %}
+{% set image = "https://raw.githubusercontent.com/MiladMohammadi-AI/planproof/main/assets/marketing/social-preview.png" %}
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{ title }}">
+<meta property="og:description" content="{{ config.site_description }}">
+<meta property="og:url" content="{{ page.canonical_url }}">
+<meta property="og:image" content="{{ image }}">
+<meta name="twitter:card" content="summary_large_image">
+{% endblock %}

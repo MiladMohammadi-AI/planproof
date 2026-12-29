@@ -33,6 +33,11 @@ dev = [
 docs = ["mkdocs==1.6.1", "mkdocs-material==9.8.3"]
 assets = ["playwright==1.66.1"]
 
+[project.urls]
+Documentation = "https://miladmohammadi-ai.github.io/planproof/"
+Source = "https://github.com/MiladMohammadi-AI/planproof"
+Changelog = "https://github.com/MiladMohammadi-AI/planproof/blob/main/CHANGELOG.md"
+
 [project.scripts]
 planproof = "planproof.cli:main"
 

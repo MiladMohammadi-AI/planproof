@@ -9,6 +9,8 @@
 
 <p align="center">
   <a href="https://github.com/MiladMohammadi-AI/planproof/actions/workflows/ci.yml"><img src="https://github.com/MiladMohammadi-AI/planproof/actions/workflows/ci.yml/badge.svg" alt="CI status"></a>
+  <a href="https://miladmohammadi-ai.github.io/planproof/">Documentation</a> ·
+  <a href="https://github.com/MiladMohammadi-AI/planproof/releases/tag/v1.0.0">Version 1.0.0</a> ·
   <a href="LICENSE">MIT License</a>
 </p>
 

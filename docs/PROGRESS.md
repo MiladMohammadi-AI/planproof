@@ -1,6 +1,6 @@
 # Progress
 
-State on 2026-12-29: the source code is public, and version 1.0.0 is a release candidate.
+State on 2026-12-29: [version 1.0.0](https://github.com/MiladMohammadi-AI/planproof/releases/tag/v1.0.0) is released.
 
 | Phase | State | Evidence |
 |---|---|---|
@@ -15,7 +15,8 @@ State on 2026-12-29: the source code is public, and version 1.0.0 is a release c
 | Documentation, report, career material | done | `docs/` |
 | Docker | done, built and tested in CI | [Run](https://github.com/MiladMohammadi-AI/planproof/actions/runs/52553439642) |
 | Continuous integration | done, all jobs pass | [Run](https://github.com/MiladMohammadi-AI/planproof/actions/runs/52553439642) |
-| Tag, release, documentation site | waiting for approval | [Settings and order of steps](GITHUB_SETUP.md) |
+| Tag, release, documentation site | done | [Release](https://github.com/MiladMohammadi-AI/planproof/releases/tag/v1.0.0), [site](https://miladmohammadi-ai.github.io/planproof/) |
+| LinkedIn post | draft, waiting for approval | [Draft](LINKEDIN_POST.md) |
 
 ## Problems found on the way
 

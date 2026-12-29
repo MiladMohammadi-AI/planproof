@@ -24,7 +24,7 @@ What came out:
 And the sobering result: hand-written stateful rules were just as accurate, and faster. What formal methods added was not a better score. It was
 evidence that the rules hold for any amounts and any number of requests.
 
-The limits matter as much. The workflows are synthetic, the test cases come from the same author as the rules, so the perfect score says nothing about independent attackers. Neither the language model, nor the Python code, nor the policy itself is proved.
+The limits matter as much. The workflows are synthetic. The test cases come from the same author as the rules, so the perfect score says nothing about independent attackers. Neither the language model, nor the Python code, nor the policy itself is proved.
 
 Which rule in your system would you never leave to a prompt?
 

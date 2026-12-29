@@ -1,5 +1,6 @@
 site_name: PlanProof
-site_description: Formal verification and runtime safety for AI agent workflows with TLA+, TLC and Z3
+site_description: Selected properties of AI agent workflows, model-checked with TLA+ and TLC and enforced at runtime with Z3
+site_url: https://miladmohammadi-ai.github.io/planproof/
 site_author: Milad Mohammadi
 repo_name: MiladMohammadi-AI/planproof
 repo_url: https://github.com/MiladMohammadi-AI/planproof
@@ -7,6 +8,7 @@ edit_uri: ""
 copyright: MIT License, Copyright 2026 Milad Mohammadi
 theme:
   name: material
+  custom_dir: overrides
   logo: images/mark.svg
   favicon: images/mark.svg
   font: false

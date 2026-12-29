@@ -1,11 +1,11 @@
 # GitHub settings
 
-The repository is public and CI passes. The settings below need the web interface of the repository owner.
+Reference values for the repository settings.
 
 **Description:** Selected properties of AI agent workflows, model-checked with TLA+ and TLC and enforced at runtime with Z3. Includes counterexamples,
 reproducible evaluations and an interactive dashboard.
 
-**Website:** the GitHub Pages address, after the documentation has been published.
+**Website:** https://miladmohammadi-ai.github.io/planproof/
 
 **Topics:** `formal-verification`, `formal-methods`, `model-checking`, `tla-plus`, `tlaplus`, `z3`, `smt-solver`, `automated-reasoning`,
 `ai-agents`, `ai-safety`, `runtime-verification`, `state-machine`, `agent-workflows`, `human-in-the-loop`, `python`, `fastapi`, `docker`
@@ -18,7 +18,9 @@ reproducible evaluations and an interactive dashboard.
 
 **Branch protection for `main`:** require the CI jobs.
 
-## Next steps, each after approval
+## Releasing a version
 
-1. Publish the documentation.
-2. Tag `v1.0.0` and create the release from `docs/RELEASE_NOTES.md`.
+1. Update `CHANGELOG.md`, `docs/RELEASE_NOTES.md` and the version numbers.
+2. Push and wait until CI has passed for that commit.
+3. Tag the commit and create the release from `docs/RELEASE_NOTES.md`.
+4. Run the workflow *Documentation* with *publish* ticked.
