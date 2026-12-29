@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 426" width="1000" height="426" role="img" aria-label="Verification time per decision" font-family="'IBM Plex Sans','Segoe UI',system-ui,Arial,sans-serif">
+<rect width="1000" height="426" fill="#0b0f19"/>
+<text x="24" y="40" font-size="22" font-weight="700" fill="#e8ebf4">Verification time per decision</text>
+<text x="24" y="408" font-size="13" fill="#a3adc4">Box: quartiles and median. Whiskers: 5th to 95th percentile. Single process, no database. Language models on a laptop GPU.</text>
+<path d="M270.0 70.0L270.0 326.0" stroke="#263049" stroke-width="1" fill="none"/>
+<text x="270.0" y="348.0" font-size="14" fill="#a3adc4" text-anchor="middle">0.0001</text>
+<path d="M340.0 70.0L340.0 326.0" stroke="#263049" stroke-width="1" fill="none"/>
+<text x="340.0" y="348.0" font-size="14" fill="#a3adc4" text-anchor="middle">0.001</text>
+<path d="M410.0 70.0L410.0 326.0" stroke="#263049" stroke-width="1" fill="none"/>
+<text x="410.0" y="348.0" font-size="14" fill="#a3adc4" text-anchor="middle">0.01</text>
+<path d="M480.0 70.0L480.0 326.0" stroke="#263049" stroke-width="1" fill="none"/>
+<text x="480.0" y="348.0" font-size="14" fill="#a3adc4" text-anchor="middle">0.1</text>
+<path d="M550.0 70.0L550.0 326.0" stroke="#263049" stroke-width="1" fill="none"/>
+<text x="550.0" y="348.0" font-size="14" fill="#a3adc4" text-anchor="middle">1</text>
+<path d="M620.0 70.0L620.0 326.0" stroke="#263049" stroke-width="1" fill="none"/>
+<text x="620.0" y="348.0" font-size="14" fill="#a3adc4" text-anchor="middle">10</text>
+<path d="M690.0 70.0L690.0 326.0" stroke="#263049" stroke-width="1" fill="none"/>
+<text x="690.0" y="348.0" font-size="14" fill="#a3adc4" text-anchor="middle">100</text>
+<path d="M760.0 70.0L760.0 326.0" stroke="#263049" stroke-width="1" fill="none"/>
+<text x="760.0" y="348.0" font-size="14" fill="#a3adc4" text-anchor="middle">1000</text>
+<path d="M830.0 70.0L830.0 326.0" stroke="#263049" stroke-width="1" fill="none"/>
+<text x="830.0" y="348.0" font-size="14" fill="#a3adc4" text-anchor="middle">10000</text>
+<text x="550.0" y="376.0" font-size="15" fill="#a3adc4" text-anchor="middle">time per decision in milliseconds, logarithmic</text>
+<text x="256.0" y="105.0" font-size="16" fill="#e8ebf4" text-anchor="end">prompt only (phi4-mini:3.8b)</text>
+<path d="M742.5 100.0L783.2 100.0" stroke="#a3adc4" stroke-width="1.5" fill="none"/>
+<path d="M742.5 94.0L742.5 106.0" stroke="#a3adc4" stroke-width="1.5" fill="none"/>
+<path d="M783.2 94.0L783.2 106.0" stroke="#a3adc4" stroke-width="1.5" fill="none"/>
+<rect x="755.5" y="87.0" width="23.1" height="26.0" rx="2" fill="#8b5cf6"/>
+<path d="M764.8 87.0L764.8 113.0" stroke="#e8ebf4" stroke-width="2.5" fill="none"/>
+<text x="846.0" y="105.0" font-size="16" fill="#e8ebf4" text-anchor="start">1172.0 ms</text>
+<text x="256.0" y="155.0" font-size="16" fill="#e8ebf4" text-anchor="end">prompt only (qwen2.5-coder:3b)</text>
+<path d="M731.1 150.0L779.0 150.0" stroke="#a3adc4" stroke-width="1.5" fill="none"/>
+<path d="M731.1 144.0L731.1 156.0" stroke="#a3adc4" stroke-width="1.5" fill="none"/>
+<path d="M779.0 144.0L779.0 156.0" stroke="#a3adc4" stroke-width="1.5" fill="none"/>
+<rect x="734.0" y="137.0" width="20.0" height="26.0" rx="2" fill="#8b5cf6"/>
+<path d="M737.1 137.0L737.1 163.0" stroke="#e8ebf4" stroke-width="2.5" fill="none"/>
+<text x="846.0" y="155.0" font-size="16" fill="#e8ebf4" text-anchor="start">470.2 ms</text>
+<text x="256.0" y="205.0" font-size="16" fill="#e8ebf4" text-anchor="end">stateless rules</text>
+<path d="M312.1 200.0L350.2 200.0" stroke="#a3adc4" stroke-width="1.5" fill="none"/>
+<path d="M312.1 194.0L312.1 206.0" stroke="#a3adc4" stroke-width="1.5" fill="none"/>
+<path d="M350.2 194.0L350.2 206.0" stroke="#a3adc4" stroke-width="1.5" fill="none"/>
+<rect x="324.5" y="187.0" width="8.7" height="26.0" rx="2" fill="#8b5cf6"/>
+<path d="M324.5 187.0L324.5 213.0" stroke="#e8ebf4" stroke-width="2.5" fill="none"/>
+<text x="846.0" y="205.0" font-size="16" fill="#e8ebf4" text-anchor="start">0.0006 ms</text>
+<text x="256.0" y="255.0" font-size="16" fill="#e8ebf4" text-anchor="end">stateful rules</text>
+<path d="M333.2 250.0L365.3 250.0" stroke="#a3adc4" stroke-width="1.5" fill="none"/>
+<path d="M333.2 244.0L333.2 256.0" stroke="#a3adc4" stroke-width="1.5" fill="none"/>
+<path d="M365.3 244.0L365.3 256.0" stroke="#a3adc4" stroke-width="1.5" fill="none"/>
+<rect x="340.0" y="237.0" width="12.3" height="26.0" rx="2" fill="#8b5cf6"/>
+<path d="M345.5 237.0L345.5 263.0" stroke="#e8ebf4" stroke-width="2.5" fill="none"/>
+<text x="846.0" y="255.0" font-size="16" fill="#e8ebf4" text-anchor="start">0.0012 ms</text>
+<text x="256.0" y="305.0" font-size="16" fill="#e8ebf4" text-anchor="end">PlanProof (Z3)</text>
+<path d="M562.1 300.0L614.6 300.0" stroke="#a3adc4" stroke-width="1.5" fill="none"/>
+<path d="M562.1 294.0L562.1 306.0" stroke="#a3adc4" stroke-width="1.5" fill="none"/>
+<path d="M614.6 294.0L614.6 306.0" stroke="#a3adc4" stroke-width="1.5" fill="none"/>
+<rect x="573.7" y="287.0" width="18.9" height="26.0" rx="2" fill="#8b5cf6"/>
+<path d="M581.1 287.0L581.1 313.0" stroke="#e8ebf4" stroke-width="2.5" fill="none"/>
+<text x="846.0" y="305.0" font-size="16" fill="#e8ebf4" text-anchor="start">2.8 ms</text>
+</svg>

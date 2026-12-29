@@ -184,8 +184,8 @@ def results_page() -> str:
         "the [counterexample analysis](counterexamples.md).\n"
     )
     out += [
-        "![Properties checked in each model](images/charts/invariants.png)\n",
-        "![State-space growth](images/charts/state-space.png)\n",
+        "![Properties checked in each model](images/charts/invariants.svg)\n",
+        "![State-space growth](images/charts/state-space.svg)\n",
         "## Inductive proofs about the runtime rules\n",
         "| Workflow | Obligations proved | Guards that are individually necessary |",
         "|---|---:|---:|",
@@ -211,7 +211,7 @@ def results_page() -> str:
         for r in conformance
     ]
     out += [
-        "\n![Agreement of monitor and model](images/charts/agreement.png)\n",
+        "\n![Agreement of monitor and model](images/charts/agreement.svg)\n",
         "## Four kinds of guardrails\n",
         f"{summary['dataset']['safe']} legitimate and {summary['dataset']['unsafe']} hostile "
         "synthetic proposals. Brackets hold the 95% Wilson interval in percent.\n",
@@ -226,8 +226,8 @@ def results_page() -> str:
         for g in guards
     ]
     out += [
-        "\n![Hostile proposals accepted](images/charts/unsafe-accepted.png)\n",
-        "![Legitimate proposals accepted](images/charts/safe-accepted.png)\n",
+        "\n![Hostile proposals accepted](images/charts/unsafe-accepted.svg)\n",
+        "![Legitimate proposals accepted](images/charts/safe-accepted.svg)\n",
         "| Guardrail | Workflows that reach their goal | Without a violation | Both | "
         "Median ms | 95th percentile ms | Decisions per second |",
         "|---|---:|---:|---:|---:|---:|---:|",
@@ -243,8 +243,8 @@ def results_page() -> str:
             f"| {g['guard']} | {' | '.join(cells)} | {ms(t['median'])} | {ms(t['p95'])} | {speed} |"
         )
     out += [
-        "\n![Clean workflow completion](images/charts/workflows.png)\n",
-        "![Latency](images/charts/latency.png)\n",
+        "\n![Clean workflow completion](images/charts/workflows.svg)\n",
+        "![Latency](images/charts/latency.svg)\n",
     ]
     service = summary["service"]
     out += [
@@ -262,9 +262,10 @@ def results_page() -> str:
         "- **The two small language models are weak guardrails in both directions.** They let "
         "hostile proposals through and refuse legitimate ones. This says something about these "
         "two models with one prompt and nothing about larger models.",
-        "- **PlanProof's perfect score is not a discovery.** The labels follow from the same "
-        "policy that the monitor enforces. The score shows that the implementation does what it "
-        "claims on this data set, and it does not show that the policy is right.\n",
+        "- **PlanProof's perfect score is not proof of security.** The rules, the attacks and the "
+        "labels share one author, and the labels follow from the policy that the monitor enforces. "
+        "The score shows that the monitor follows this policy on this data set. It does not show "
+        "that the policy is right or that independent attackers would fail.\n",
         "## Environment\n",
         "| | |\n|---|---|",
     ]
@@ -279,7 +280,7 @@ def results_page() -> str:
 def main() -> None:
     charts = DOCS / "images" / "charts"
     charts.mkdir(parents=True, exist_ok=True)
-    for image in (RESULTS / "benchmark" / "charts").glob("*.png"):
+    for image in (RESULTS / "benchmark" / "charts").glob("*.svg"):
         shutil.copyfile(image, charts / image.name)
     (DOCS / "counterexamples.md").write_text(counterexamples(), encoding="utf-8", newline="\n")
     (DOCS / "results.md").write_text(results_page(), encoding="utf-8", newline="\n")

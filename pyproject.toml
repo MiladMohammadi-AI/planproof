@@ -30,7 +30,6 @@ dev = [
   "pytest-xdist==3.9.0",
   "ruff==0.17.8",
 ]
-bench = ["matplotlib==3.11.2"]
 docs = ["mkdocs==1.6.1", "mkdocs-material==9.8.3"]
 assets = ["playwright==1.66.1"]
 
@@ -65,7 +64,7 @@ files = ["src", "benchmarks", "scripts"]
 plugins = ["pydantic.mypy"]
 
 [[tool.mypy.overrides]]
-module = ["z3.*", "matplotlib.*", "markdown.*"]
+module = ["z3.*", "markdown.*"]
 ignore_missing_imports = true
 follow_imports = "skip"
 
@@ -76,6 +75,7 @@ warn_return_any = false  # plain dictionaries keep the hand-written rules readab
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-ra --strict-markers"
+pythonpath = ["."]  # for the charts in benchmarks/
 markers = [
   "tlc: needs Java and tla2tools.jar",
   "slow: takes more than a few seconds",

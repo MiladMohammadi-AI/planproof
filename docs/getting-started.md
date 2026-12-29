@@ -66,7 +66,7 @@ The container publishes the port on the loopback address only.
 | Run the dashboard tests | `npm test` in `frontend/` |
 | Run an example | `python examples/refund-agent/run.py` |
 | Run the experiment | `python -m benchmarks.run guards`, then the other parts below |
-| Draw the charts | `python -m benchmarks.plot` (needs `pip install -c constraints.txt -e ".[bench]"`) |
+| Draw the charts | `python -m benchmarks.plot` |
 | Reset the demo data | `planproof reset` |
 
 `planproof check` ends with exit code 0 only if every reference model passes **and** every faulty

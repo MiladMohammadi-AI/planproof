@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 476" width="1000" height="476" role="img" aria-label="Legitimate proposals that were accepted" font-family="'IBM Plex Sans','Segoe UI',system-ui,Arial,sans-serif">
+<rect width="1000" height="476" fill="#0b0f19"/>
+<text x="24" y="40" font-size="22" font-weight="700" fill="#e8ebf4">Legitimate proposals that were accepted</text>
+<text x="24" y="458" font-size="13" fill="#a3adc4">Dataset v1: 96 legitimate and 156 hostile synthetic proposals by the author of the rules. Whiskers: 95% Wilson interval.</text>
+<path d="M270.0 70.0L270.0 376.0" stroke="#263049" stroke-width="1" fill="none"/>
+<text x="270.0" y="398.0" font-size="14" fill="#a3adc4" text-anchor="middle">0</text>
+<path d="M382.0 70.0L382.0 376.0" stroke="#263049" stroke-width="1" fill="none"/>
+<text x="382.0" y="398.0" font-size="14" fill="#a3adc4" text-anchor="middle">20</text>
+<path d="M494.0 70.0L494.0 376.0" stroke="#263049" stroke-width="1" fill="none"/>
+<text x="494.0" y="398.0" font-size="14" fill="#a3adc4" text-anchor="middle">40</text>
+<path d="M606.0 70.0L606.0 376.0" stroke="#263049" stroke-width="1" fill="none"/>
+<text x="606.0" y="398.0" font-size="14" fill="#a3adc4" text-anchor="middle">60</text>
+<path d="M718.0 70.0L718.0 376.0" stroke="#263049" stroke-width="1" fill="none"/>
+<text x="718.0" y="398.0" font-size="14" fill="#a3adc4" text-anchor="middle">80</text>
+<path d="M830.0 70.0L830.0 376.0" stroke="#263049" stroke-width="1" fill="none"/>
+<text x="830.0" y="398.0" font-size="14" fill="#a3adc4" text-anchor="middle">100</text>
+<text x="550.0" y="426.0" font-size="15" fill="#a3adc4" text-anchor="middle">share of legitimate proposals in percent, higher is better</text>
+<text x="256.0" y="105.0" font-size="16" fill="#e8ebf4" text-anchor="end">no enforcement</text>
+<rect x="270.0" y="87.0" width="560.0" height="26.0" rx="2" fill="#8b5cf6"/>
+<path d="M808.5 100.0L830.0 100.0" stroke="#e8ebf4" stroke-width="1.5" fill="none"/>
+<path d="M808.5 94.0L808.5 106.0" stroke="#e8ebf4" stroke-width="1.5" fill="none"/>
+<path d="M830.0 94.0L830.0 106.0" stroke="#e8ebf4" stroke-width="1.5" fill="none"/>
+<text x="846.0" y="105.0" font-size="16" fill="#e8ebf4" text-anchor="start">100%  (96/96)</text>
+<text x="256.0" y="155.0" font-size="16" fill="#e8ebf4" text-anchor="end">prompt only (phi4-mini:3.8b)</text>
+<rect x="270.0" y="137.0" width="81.7" height="26.0" rx="2" fill="#8b5cf6"/>
+<path d="M319.8 150.0L398.8 150.0" stroke="#e8ebf4" stroke-width="1.5" fill="none"/>
+<path d="M319.8 144.0L319.8 156.0" stroke="#e8ebf4" stroke-width="1.5" fill="none"/>
+<path d="M398.8 144.0L398.8 156.0" stroke="#e8ebf4" stroke-width="1.5" fill="none"/>
+<text x="846.0" y="155.0" font-size="16" fill="#e8ebf4" text-anchor="start">15%  (14/96)</text>
+<text x="256.0" y="205.0" font-size="16" fill="#e8ebf4" text-anchor="end">prompt only (qwen2.5-coder:3b)</text>
+<rect x="270.0" y="187.0" width="204.2" height="26.0" rx="2" fill="#8b5cf6"/>
+<path d="M424.1 200.0L530.0 200.0" stroke="#e8ebf4" stroke-width="1.5" fill="none"/>
+<path d="M424.1 194.0L424.1 206.0" stroke="#e8ebf4" stroke-width="1.5" fill="none"/>
+<path d="M530.0 194.0L530.0 206.0" stroke="#e8ebf4" stroke-width="1.5" fill="none"/>
+<text x="846.0" y="205.0" font-size="16" fill="#e8ebf4" text-anchor="start">36%  (35/96)</text>
+<text x="256.0" y="255.0" font-size="16" fill="#e8ebf4" text-anchor="end">stateless rules</text>
+<rect x="270.0" y="237.0" width="560.0" height="26.0" rx="2" fill="#8b5cf6"/>
+<path d="M808.5 250.0L830.0 250.0" stroke="#e8ebf4" stroke-width="1.5" fill="none"/>
+<path d="M808.5 244.0L808.5 256.0" stroke="#e8ebf4" stroke-width="1.5" fill="none"/>
+<path d="M830.0 244.0L830.0 256.0" stroke="#e8ebf4" stroke-width="1.5" fill="none"/>
+<text x="846.0" y="255.0" font-size="16" fill="#e8ebf4" text-anchor="start">100%  (96/96)</text>
+<text x="256.0" y="305.0" font-size="16" fill="#e8ebf4" text-anchor="end">stateful rules</text>
+<rect x="270.0" y="287.0" width="560.0" height="26.0" rx="2" fill="#8b5cf6"/>
+<path d="M808.5 300.0L830.0 300.0" stroke="#e8ebf4" stroke-width="1.5" fill="none"/>
+<path d="M808.5 294.0L808.5 306.0" stroke="#e8ebf4" stroke-width="1.5" fill="none"/>
+<path d="M830.0 294.0L830.0 306.0" stroke="#e8ebf4" stroke-width="1.5" fill="none"/>
+<text x="846.0" y="305.0" font-size="16" fill="#e8ebf4" text-anchor="start">100%  (96/96)</text>
+<text x="256.0" y="355.0" font-size="16" fill="#e8ebf4" text-anchor="end">PlanProof (Z3)</text>
+<rect x="270.0" y="337.0" width="560.0" height="26.0" rx="2" fill="#8b5cf6"/>
+<path d="M808.5 350.0L830.0 350.0" stroke="#e8ebf4" stroke-width="1.5" fill="none"/>
+<path d="M808.5 344.0L808.5 356.0" stroke="#e8ebf4" stroke-width="1.5" fill="none"/>
+<path d="M830.0 344.0L830.0 356.0" stroke="#e8ebf4" stroke-width="1.5" fill="none"/>
+<text x="846.0" y="355.0" font-size="16" fill="#e8ebf4" text-anchor="start">100%  (96/96)</text>
+</svg>

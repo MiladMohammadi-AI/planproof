@@ -132,6 +132,13 @@ class Studio:
         page.screenshot(path=OUT / f"{name}.png")
         page.close()
 
+    def chart(self, source: Path, name: str) -> None:
+        page = self.browser.new_page(device_scale_factor=2)
+        page.set_content(self.style + source.read_text("utf-8").replace("IBM Plex Sans", "Plex"))
+        page.evaluate("document.fonts.ready")
+        page.locator("svg").screenshot(path=OUT / f"{name}.png")
+        page.close()
+
     def pdf(self, name: str, slides: list[str], w: int, h: int, pad: int) -> None:
         page = self.browser.new_page(viewport={"width": w, "height": h})
         page.set_content(self.style + "".join(self.page(s, w, h, pad) for s in slides))
@@ -267,7 +274,7 @@ def main() -> None:
         s.png(
             "social-preview",
             wide.format(62, 60)
-            + '<p style="font-size:28px;margin:26px 0 auto">The agent proposes. Verified rules '
+            + '<p style="font-size:28px;margin:26px 0 auto">The agent proposes. Checked rules '
             f"decide.</p>{evidence}",
             1280,
             640,
@@ -335,10 +342,10 @@ def main() -> None:
         for n, slide in enumerate(slides, 1):
             s.png(f"carousel-{n}", slide, 1080, 1350, 80)
         s.pdf("linkedin-carousel", slides, 1080, 1350, 80)
+        s.chart(charts / "unsafe-accepted.svg", "benchmark-chart")
+        s.chart(charts / "latency.svg", "latency-chart")
         browser.close()
     for source, name in (
-        (charts / "unsafe-accepted.png", "benchmark-chart.png"),
-        (charts / "latency.png", "latency-chart.png"),
         (shots / "overview.png", "dashboard-overview.png"),
         (shots / "explorer.png", "state-transitions.png"),
         (shots / "monitor.png", "runtime-monitor.png"),

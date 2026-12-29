@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 426" width="1000" height="426" role="img" aria-label="Runtime monitor compared with the TLC state graphs" font-family="'IBM Plex Sans','Segoe UI',system-ui,Arial,sans-serif">
+<rect width="1000" height="426" fill="#0b0f19"/>
+<text x="24" y="40" font-size="22" font-weight="700" fill="#e8ebf4">Runtime monitor compared with the TLC state graphs</text>
+<text x="24" y="408" font-size="13" fill="#a3adc4">Every action with every parameter of the finite domain, in all states or in a seeded sample of 600.</text>
+<path d="M220.0 70.0L220.0 326.0" stroke="#263049" stroke-width="1" fill="none"/>
+<text x="220.0" y="348.0" font-size="14" fill="#a3adc4" text-anchor="middle">0</text>
+<path d="M350.0 70.0L350.0 326.0" stroke="#263049" stroke-width="1" fill="none"/>
+<text x="350.0" y="348.0" font-size="14" fill="#a3adc4" text-anchor="middle">20,000</text>
+<path d="M480.0 70.0L480.0 326.0" stroke="#263049" stroke-width="1" fill="none"/>
+<text x="480.0" y="348.0" font-size="14" fill="#a3adc4" text-anchor="middle">40,000</text>
+<path d="M610.0 70.0L610.0 326.0" stroke="#263049" stroke-width="1" fill="none"/>
+<text x="610.0" y="348.0" font-size="14" fill="#a3adc4" text-anchor="middle">60,000</text>
+<path d="M740.0 70.0L740.0 326.0" stroke="#263049" stroke-width="1" fill="none"/>
+<text x="740.0" y="348.0" font-size="14" fill="#a3adc4" text-anchor="middle">80,000</text>
+<text x="480.0" y="376.0" font-size="15" fill="#a3adc4" text-anchor="middle">decisions compared</text>
+<text x="206.0" y="105.0" font-size="16" fill="#e8ebf4" text-anchor="end">MCRefund_small</text>
+<rect x="220.0" y="87.0" width="130.3" height="26.0" rx="2" fill="#8b5cf6"/>
+<text x="360.3" y="105.0" font-size="15" fill="#e8ebf4" text-anchor="start">0 mismatches, 514 of 514 states</text>
+<text x="206.0" y="155.0" font-size="16" fill="#e8ebf4" text-anchor="end">MCRefund_pair</text>
+<rect x="220.0" y="137.0" width="156.0" height="26.0" rx="2" fill="#8b5cf6"/>
+<text x="386.0" y="155.0" font-size="15" fill="#e8ebf4" text-anchor="start">0 mismatches, 600 of 5,892 states</text>
+<text x="206.0" y="205.0" font-size="16" fill="#e8ebf4" text-anchor="end">MCAccess_small</text>
+<rect x="220.0" y="187.0" width="140.3" height="26.0" rx="2" fill="#8b5cf6"/>
+<text x="370.3" y="205.0" font-size="15" fill="#e8ebf4" text-anchor="start">0 mismatches, 502 of 502 states</text>
+<text x="206.0" y="255.0" font-size="16" fill="#e8ebf4" text-anchor="end">MCOperations_small</text>
+<rect x="220.0" y="237.0" width="41.1" height="26.0" rx="2" fill="#8b5cf6"/>
+<text x="271.1" y="255.0" font-size="15" fill="#e8ebf4" text-anchor="start">0 mismatches, 113 of 113 states</text>
+<text x="206.0" y="305.0" font-size="16" fill="#e8ebf4" text-anchor="end">MCOperations_pair</text>
+<rect x="220.0" y="287.0" width="397.8" height="26.0" rx="2" fill="#8b5cf6"/>
+<text x="627.8" y="305.0" font-size="15" fill="#e8ebf4" text-anchor="start">0 mismatches, 600 of 5,964 states</text>
+</svg>
