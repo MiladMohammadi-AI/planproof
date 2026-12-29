@@ -12,7 +12,7 @@ Released on 2026-12-29. The first public version: TLA+ models of the workflow ar
 | Deliberately faulty models | 16 of 17 refuted with the predicted property. The last one passes, as predicted, because a second guard hides the defect |
 | Z3 proofs | 123 of 123 obligations: the runtime rules preserve the safety invariants for any values and any number of requests, given the schema |
 | Monitor against model | 133,160 decisions, 0 mismatches. Three state graphs compared completely, two through a sample of 600 states |
-| Automated tests | 180 Python tests (94% coverage) and 7 dashboard tests |
+| Automated tests | 181 Python tests (94% coverage) and 7 dashboard tests |
 | Docker | Image built, health check passed, API answered, and two models checked inside the container, in CI on Linux |
 | Dependency audits | No known vulnerability on the release date |
 

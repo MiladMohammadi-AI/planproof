@@ -23,6 +23,7 @@ State on 2026-12-29: [version 1.0.0](https://github.com/MiladMohammadi-AI/planpr
 | Problem | Resolution |
 |---|---|
 | Parallel requests could crash the process, because Z3 expressions were created outside the lock | One lock around every use of Z3, with a regression test that fails on the old code |
+| A parallel test timed out once in CI. The cause was not reproduced, but an audit found that dropping a monitor freed Z3 expressions outside the lock | Monitors and provers now free them under the lock, and a test checks that every Z3 call holds it |
 | Liveness traces labelled the final standstill as a clock tick | Named `Stuttering`, with a test |
 | TLC logs contained local paths | Raw logs are no longer versioned; the JSON results are, and CI keeps the logs as artifacts |
 | Pillow, needed by matplotlib, had an advisory without a fix | Charts are now drawn as SVG with the standard library; both packages are gone |

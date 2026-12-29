@@ -87,6 +87,11 @@ class Prover:
             *workflow.config_assumptions(self.c),
         ]
 
+    @uses_z3
+    def __del__(self) -> None:
+        """Free the expressions under the lock, whichever thread drops the last reference."""
+        self.__dict__.clear()
+
     def _views(self) -> tuple[View, View]:
         """Two requests that share one copy of the shared variables."""
         shared = self.w.shared.view("shared").expressions

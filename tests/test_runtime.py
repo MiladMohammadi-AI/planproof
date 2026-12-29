@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import gc
+import inspect
 import multiprocessing
 import sqlite3
 import subprocess
@@ -9,12 +11,17 @@ import sys
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 
 import pytest
+import z3
 
-from planproof.engine.monitor import Outcome
+from planproof.api.app import describe
+from planproof.engine import schema
+from planproof.engine.induction import Prover
+from planproof.engine.monitor import Monitor, Outcome
 from planproof.runtime.clock import remaining
 from planproof.runtime.demo import clear, open_service, reset_demo
 from planproof.runtime.service import Executor, Proposal, Service
 from planproof.runtime.store import Store
+from planproof.workflows import REFUND
 
 AGENT = "refund-agent"
 
@@ -218,6 +225,41 @@ def test_tools_run_only_for_allowed_actions(refund):
     refund.must("create", AGENT, amount=300, payee="carol")
     executor.execute(execute())
     assert calls == []
+
+
+def test_every_z3_call_holds_the_lock(monkeypatch):
+    """Also the calls that free expressions, when a monitor or prover is dropped.
+
+    A missed lock shows up here every time, and in a stress test only once in a while.
+    """
+    unlocked = []
+
+    def watched(name, function):
+        def call(*args):
+            if not schema._Z3_LOCK._is_owned():
+                unlocked.append(name)
+            return function(*args)
+
+        return call
+
+    for name, function in vars(z3.z3).copy().items():
+        if name.startswith("Z3_") and inspect.isroutine(function):
+            monkeypatch.setattr(z3.z3, name, watched(name, function))
+    monitor = Monitor(REFUND)
+    state = {**REFUND.full.defaults(), "id": "r", "status": "validated"}
+    for amount in (5, 900):
+        monitor.decide(
+            {**state, "amount": amount},
+            "begin_execute",
+            {"actor": "refund-agent", "role": "agent"},
+            REFUND.config_defaults,
+        )
+    assert unlocked == []
+    del monitor
+    Prover(REFUND)
+    describe(REFUND)
+    gc.collect()
+    assert unlocked == []
 
 
 def test_z3_survives_parallel_use():

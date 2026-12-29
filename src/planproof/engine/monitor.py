@@ -118,6 +118,11 @@ class Monitor:
         self._pinner = Pinner()
         self._compiled = {a.name: self._compile(a) for a in workflow.actions}
 
+    @uses_z3
+    def __del__(self) -> None:
+        """Free the expressions under the lock, whichever thread drops the last reference."""
+        self.__dict__.clear()
+
     def _compile(self, action: Action) -> _Compiled:
         w = self.workflow
         state, params = w.state_schema(action), w.param_schema(action)

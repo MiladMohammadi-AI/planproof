@@ -104,7 +104,7 @@ Query 1 asks whether the step is possible, query 2 whether its result can break 
 
 ## 14. Automated test results
 
-180 of 180 Python tests and 7 of 7 frontend tests passed on 2026-12-29. Ruff, mypy, oxlint and the TypeScript build report nothing.
+181 of 181 Python tests and 7 of 7 frontend tests passed on 2026-12-29. Ruff, mypy, oxlint and the TypeScript build report nothing.
 
 ## 15. Coverage results
 

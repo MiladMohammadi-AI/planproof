@@ -24,7 +24,8 @@ def uses_z3[**P, R](function: Callable[P, R]) -> Callable[P, R]:
     expressions.  A ``with`` block inside a function would release the lock before the
     local expressions are freed.  Here the function has returned, and its locals are gone,
     before the lock is released.  The result must therefore not contain expressions,
-    unless the caller holds the lock or keeps them alive.
+    unless the caller holds the lock or keeps them alive.  Objects that own expressions
+    free them in a ``__del__`` with this decorator.
     """
 
     @wraps(function)
