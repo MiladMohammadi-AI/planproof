@@ -1,6 +1,17 @@
 # LinkedIn post
 
-Attach `assets/marketing/linkedin-carousel.pdf`.
+Draft, not published. Everything needed for the post:
+
+| Item | Where |
+|---|---|
+| Carousel, 6 pages | `assets/marketing/linkedin-carousel.pdf`, attached as a document |
+| Cover image, if the post links to the project instead | `assets/marketing/linkedin-cover.png` |
+| Repository | <https://github.com/MiladMohammadi-AI/planproof> |
+| Release | <https://github.com/MiladMohammadi-AI/planproof/releases/tag/v1.0.0> |
+| Documentation | <https://miladmohammadi-ai.github.io/planproof/> |
+| Source of every figure | [Release notes](RELEASE_NOTES.md) and [final report](FINAL_REPORT.md) |
+
+Before posting: read the text once as your own words, open the three links in a private window, and look through the carousel.
 
 ---
 
@@ -28,6 +39,7 @@ The limits matter as much. The workflows are synthetic. The test cases come from
 
 Which rule in your system would you never leave to a prompt?
 
-Code, models and report: github.com/MiladMohammadi-AI/planproof
+Code and models: https://github.com/MiladMohammadi-AI/planproof
+Documentation: https://miladmohammadi-ai.github.io/planproof/
 
 #FormalMethods #AISafety #AIAgents #TLAplus

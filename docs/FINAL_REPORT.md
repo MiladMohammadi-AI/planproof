@@ -10,7 +10,7 @@ decisions show no difference between monitor and model.
 
 In the experiment, hand-written stateful rules were as accurate as the monitor and much faster. The contribution is evidence about the rules, not better accuracy.
 
-All 20 acceptance criteria pass. Continuous integration, including the Docker image, passed on GitHub: [run 52553439642](https://github.com/MiladMohammadi-AI/planproof/actions/runs/52553439642).
+All 20 acceptance criteria pass. Continuous integration, including the Docker image, passed on GitHub for the released commit `80eb988`: [run 52565382197](https://github.com/MiladMohammadi-AI/planproof/actions/runs/52565382197), 14 of 14 jobs.
 
 Not proved are the Python implementation, the behaviour of the AI agent and the policy itself.
 
@@ -135,7 +135,8 @@ Approval workflows for payments, access rights and maintenance. No real deployme
 ## 19. Executed demonstrations
 
 All three examples, the dashboard in a real browser, and the recording `assets/marketing/demo.mp4`. A clean copy of the repository was installed in a new environment, where an example, the TLC download, two model
-checks and the frontend build succeeded.
+checks and the frontend build succeeded. After the release, a clone of the tag `v1.0.0` was installed on Windows by following [Getting started](getting-started.md); the frontend build,
+all reference models, all proofs and 129 tests succeeded there.
 
 ## 20. Dashboard functionality
 
@@ -143,11 +144,12 @@ Overview, workflow explorer, playground, approvals, monitor, specifications, mod
 
 ## 21. Documentation status
 
-Complete; the site builds in strict mode, and all relative links resolve. Published at <https://miladmohammadi-ai.github.io/planproof/> with GitHub Pages.
+Complete; the site builds in strict mode, and all relative links resolve. Published at <https://miladmohammadi-ai.github.io/planproof/> with GitHub Pages
+([run 52567380066](https://github.com/MiladMohammadi-AI/planproof/actions/runs/52567380066)). All 24 pages were opened in a browser: no broken image or link was found, and the diagrams render. For six DOI links the publisher blocks automated requests; their titles were confirmed in the Crossref registry instead.
 
 ## 22. GitHub discoverability configuration
 
-Description, topics and website are set as listed in [GitHub settings](GITHUB_SETUP.md). Each page of the documentation site has a canonical address, a description and a preview image.
+Description, topics and website are set as listed in [GitHub settings](GITHUB_SETUP.md). The social preview image of the repository must be uploaded by hand in the settings and is not set yet. Each page of the documentation site has a canonical address, a description and a preview image.
 
 ## 23. Visual assets
 
@@ -168,7 +170,8 @@ Complete list: [limitations](limitations.md).
 
 ## 27. Known bugs
 
-None known. The missing recovery and the retained budget are documented design limits.
+None known. During release preparation a parallel test timed out once in CI. Z3 expressions were freed outside the solver lock; this is fixed and tested, but the timeout itself was not reproduced: see
+[progress](PROGRESS.md). The missing recovery and the retained budget are documented design limits.
 
 ## 28. Remaining risks
 
