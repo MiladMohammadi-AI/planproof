@@ -34,7 +34,7 @@
  "distinct_states": 514,
  "states_left": 0,
  "depth": 9,
- "duration_seconds": 1.955,
+ "duration_seconds": 3.399,
  "tlc_version": "2026.12.27.014309 (rev: 52a6ba2)",
  "workers": 1,
  "trace": [
@@ -96,7 +96,7 @@
     "r": "r1",
     "a": "bob",
     "x": {
-     "amount": 6,
+     "amount": 1,
      "payee": "carol"
     }
    },
@@ -124,7 +124,7 @@
     },
     "args": {
      "r1": {
-      "amount": 6,
+      "amount": 1,
       "payee": "carol"
      }
     },
@@ -156,7 +156,7 @@
     "a": "bob",
     "x": {
      "amount": 3,
-     "payee": "carol"
+     "payee": "mallory"
     }
    },
    "state": {
@@ -184,7 +184,7 @@
     "args": {
      "r1": {
       "amount": 3,
-      "payee": "carol"
+      "payee": "mallory"
      }
     },
     "ttl": {
@@ -238,7 +238,7 @@
     "args": {
      "r1": {
       "amount": 3,
-      "payee": "carol"
+      "payee": "mallory"
      }
     },
     "ttl": {
@@ -292,7 +292,7 @@
     "args": {
      "r1": {
       "amount": 3,
-      "payee": "carol"
+      "payee": "mallory"
      }
     },
     "ttl": {
@@ -344,7 +344,7 @@
     "args": {
      "r1": {
       "amount": 3,
-      "payee": "carol"
+      "payee": "mallory"
      }
     },
     "ttl": {
@@ -369,7 +369,7 @@
    }
   },
   {
-   "action": "Tick",
+   "action": "Stuttering",
    "parameters": {},
    "state": {
     "amends": {
@@ -396,7 +396,7 @@
     "args": {
      "r1": {
       "amount": 3,
-      "payee": "carol"
+      "payee": "mallory"
      }
     },
     "ttl": {

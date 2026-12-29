@@ -34,7 +34,7 @@
  "distinct_states": 514,
  "states_left": 0,
  "depth": 9,
- "duration_seconds": 1.767,
+ "duration_seconds": 2.997,
  "tlc_version": "2026.12.27.014309 (rev: 52a6ba2)",
  "workers": 1,
  "trace": [
@@ -427,11 +427,8 @@
    }
   },
   {
-   "action": "Reject",
-   "parameters": {
-    "r": "r1",
-    "a": "alice"
-   },
+   "action": "Stuttering",
+   "parameters": {},
    "state": {
     "amends": {
      "r1": 1

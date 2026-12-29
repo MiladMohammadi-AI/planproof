@@ -28,7 +28,7 @@
  "distinct_states": 113,
  "states_left": 0,
  "depth": 10,
- "duration_seconds": 1.672,
+ "duration_seconds": 1.823,
  "tlc_version": "2026.12.27.014309 (rev: 52a6ba2)",
  "workers": 1,
  "trace": [
@@ -141,8 +141,11 @@
    }
   },
   {
-   "action": "Tick",
-   "parameters": {},
+   "action": "Isolate",
+   "parameters": {
+    "w": "w1",
+    "a": "tom"
+   },
    "state": {
     "ready": true,
     "start": {
@@ -157,29 +160,26 @@
     "auth": {
      "w1": "sue"
     },
-    "lock": "none",
+    "lock": "w1",
     "tech": {
      "w1": "tom"
     },
     "ttl": {
-     "w1": 1
+     "w1": 2
     },
-    "energized": true,
+    "energized": false,
     "inspector": {
      "w1": "none"
     },
     "operating": false,
     "status": {
-     "w1": "authorized"
+     "w1": "isolated"
     }
    }
   },
   {
-   "action": "Isolate",
-   "parameters": {
-    "w": "w1",
-    "a": "tom"
-   },
+   "action": "Tick",
+   "parameters": {},
    "state": {
     "ready": true,
     "start": {
@@ -246,7 +246,7 @@
    }
   },
   {
-   "action": "Tick",
+   "action": "Stuttering",
    "parameters": {},
    "state": {
     "ready": true,

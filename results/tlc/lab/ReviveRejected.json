@@ -35,7 +35,7 @@
  "distinct_states": 59,
  "states_left": 23,
  "depth": 4,
- "duration_seconds": 1.764,
+ "duration_seconds": 3.251,
  "tlc_version": "2026.12.27.014309 (rev: 52a6ba2)",
  "workers": 1,
  "trace": [

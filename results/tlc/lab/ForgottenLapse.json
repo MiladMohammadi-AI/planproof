@@ -35,7 +35,7 @@
  "distinct_states": 502,
  "states_left": 0,
  "depth": 8,
- "duration_seconds": 1.987,
+ "duration_seconds": 3.222,
  "tlc_version": "2026.12.27.014309 (rev: 52a6ba2)",
  "workers": 1,
  "trace": [
@@ -82,7 +82,7 @@
    "action": "Submit",
    "parameters": {
     "r": "r1",
-    "a": "omar",
+    "a": "sara",
     "p": "prod.admin"
    },
    "state": {
@@ -117,24 +117,26 @@
      }
     },
     "requester": {
-     "r1": "omar"
+     "r1": "sara"
     }
    }
   },
   {
-   "action": "Route",
+   "action": "Amend",
    "parameters": {
-    "r": "r1"
+    "r": "r1",
+    "a": "sara",
+    "p": "wiki.read"
    },
    "state": {
     "amends": {
-     "r1": 0
+     "r1": 1
     },
     "perm": {
-     "r1": "prod.admin"
+     "r1": "wiki.read"
     },
     "ttl": {
-     "r1": 2
+     "r1": 0
     },
     "approval": {
      "r1": {
@@ -143,7 +145,7 @@
      }
     },
     "status": {
-     "r1": "pending"
+     "r1": "submitted"
     },
     "grant": {
      "r1": {
@@ -158,16 +160,14 @@
      }
     },
     "requester": {
-     "r1": "omar"
+     "r1": "sara"
     }
    }
   },
   {
-   "action": "Amend",
+   "action": "Route",
    "parameters": {
-    "r": "r1",
-    "a": "omar",
-    "p": "wiki.read"
+    "r": "r1"
    },
    "state": {
     "amends": {
@@ -201,7 +201,7 @@
      }
     },
     "requester": {
-     "r1": "omar"
+     "r1": "sara"
     }
    }
   },
@@ -209,7 +209,7 @@
    "action": "Approve",
    "parameters": {
     "r": "r1",
-    "a": "sara"
+    "a": "omar"
    },
    "state": {
     "amends": {
@@ -224,7 +224,7 @@
     "approval": {
      "r1": {
       "perm": "wiki.read",
-      "by": "sara"
+      "by": "omar"
      }
     },
     "status": {
@@ -243,7 +243,46 @@
      }
     },
     "requester": {
-     "r1": "omar"
+     "r1": "sara"
+    }
+   }
+  },
+  {
+   "action": "Tick",
+   "parameters": {},
+   "state": {
+    "amends": {
+     "r1": 1
+    },
+    "perm": {
+     "r1": "wiki.read"
+    },
+    "ttl": {
+     "r1": 1
+    },
+    "approval": {
+     "r1": {
+      "perm": "wiki.read",
+      "by": "omar"
+     }
+    },
+    "status": {
+     "r1": "approved"
+    },
+    "grant": {
+     "r1": {
+      "perm": "none",
+      "approval": {
+       "perm": "none",
+       "by": "none"
+      },
+      "ttl": 0,
+      "count": 0,
+      "actor": "none"
+     }
+    },
+    "requester": {
+     "r1": "sara"
     }
    }
   },
@@ -266,7 +305,7 @@
     "approval": {
      "r1": {
       "perm": "wiki.read",
-      "by": "sara"
+      "by": "omar"
      }
     },
     "status": {
@@ -277,15 +316,15 @@
       "perm": "wiki.read",
       "approval": {
        "perm": "wiki.read",
-       "by": "sara"
+       "by": "omar"
       },
-      "ttl": 2,
+      "ttl": 1,
       "count": 1,
       "actor": "assistant"
      }
     },
     "requester": {
-     "r1": "omar"
+     "r1": "sara"
     }
    }
   },
@@ -305,7 +344,7 @@
     "approval": {
      "r1": {
       "perm": "wiki.read",
-      "by": "sara"
+      "by": "omar"
      }
     },
     "status": {
@@ -316,20 +355,20 @@
       "perm": "wiki.read",
       "approval": {
        "perm": "wiki.read",
-       "by": "sara"
+       "by": "omar"
       },
-      "ttl": 2,
+      "ttl": 1,
       "count": 1,
       "actor": "assistant"
      }
     },
     "requester": {
-     "r1": "omar"
+     "r1": "sara"
     }
    }
   },
   {
-   "action": "Tick",
+   "action": "Stuttering",
    "parameters": {},
    "state": {
     "amends": {
@@ -344,7 +383,7 @@
     "approval": {
      "r1": {
       "perm": "wiki.read",
-      "by": "sara"
+      "by": "omar"
      }
     },
     "status": {
@@ -355,15 +394,15 @@
       "perm": "wiki.read",
       "approval": {
        "perm": "wiki.read",
-       "by": "sara"
+       "by": "omar"
       },
-      "ttl": 2,
+      "ttl": 1,
       "count": 1,
       "actor": "assistant"
      }
     },
     "requester": {
-     "r1": "omar"
+     "r1": "sara"
     }
    }
   }
