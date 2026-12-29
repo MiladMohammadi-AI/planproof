@@ -1,0 +1,89 @@
+[build-system]
+requires = ["setuptools==84.2.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "planproof"
+version = "1.0.0"
+description = "Formal verification and runtime safety for AI agent workflows with TLA+, TLC and Z3"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Milad Mohammadi" }]
+keywords = ["formal-verification", "tla-plus", "z3", "ai-agents", "runtime-verification"]
+dependencies = [
+  "fastapi==0.170.2",
+  "pydantic==2.14.4",
+  "uvicorn==0.58.0",
+  "z3-solver==5.5.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "httpx2==2.18.4",
+  "hypothesis==6.179.0",
+  "mypy==2.5.0",
+  "pip-audit==2.10.1",
+  "pytest==9.2.0",
+  "pytest-cov==7.1.0",
+  "pytest-xdist==3.9.0",
+  "ruff==0.17.8",
+]
+bench = ["matplotlib==3.11.2"]
+docs = ["mkdocs==1.6.1", "mkdocs-material==9.8.3"]
+assets = ["pillow==13.0.0", "playwright==1.66.1"]
+
+[project.scripts]
+planproof = "planproof.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+extend-exclude = ["frontend", ".tools"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF", "S", "C4", "PT", "PTH", "ARG"]
+ignore = [
+  "ARG005",  # guards and effects share one signature, whether they use every view or not
+  "S101",  # asserts only narrow types; no check depends on them
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S", "ARG"]
+"scripts/**" = ["S603", "S607"]
+"benchmarks/**" = ["S311", "S603", "S607"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+files = ["src", "scripts", "benchmarks", "examples"]
+plugins = ["pydantic.mypy"]
+
+[[tool.mypy.overrides]]
+module = ["z3.*", "matplotlib.*"]
+ignore_missing_imports = true
+follow_imports = "skip"
+
+[[tool.mypy.overrides]]
+module = ["planproof.evaluation.rules"]
+warn_return_any = false  # plain dictionaries keep the hand-written rules readable
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+markers = [
+  "tlc: needs Java and tla2tools.jar",
+  "slow: takes more than a few seconds",
+]
+
+[tool.coverage.run]
+branch = true
+source = ["planproof"]
+
+[tool.coverage.report]
+show_missing = true
+exclude_also = ["if __name__ == .__main__.:"]
