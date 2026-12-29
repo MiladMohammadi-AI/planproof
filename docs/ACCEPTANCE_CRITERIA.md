@@ -23,4 +23,4 @@ The status of each criterion, with evidence, is in the [final report](https://gi
 | 17 | Marketing assets are made from real results | `scripts/brand.py`, `assets/marketing/` |
 | 18 | No secrets, no unlicensed material | Secret scan, `LICENSE`, dependency licences |
 | 19 | Limits are stated where claims are made | `docs/limitations.md`, README |
-| 20 | Nothing is published without approval | No remote is configured |
+| 20 | Nothing is published without approval | No tag, release or site exists without approval |

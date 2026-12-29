@@ -1,6 +1,6 @@
 # Progress
 
-State on 2026-12-29: version 1.0.0 is a release candidate. Nothing has been published.
+State on 2026-12-29: the source code is public, and version 1.0.0 is a release candidate.
 
 | Phase | State | Evidence |
 |---|---|---|
@@ -13,9 +13,9 @@ State on 2026-12-29: version 1.0.0 is a release candidate. Nothing has been publ
 | Experiment | done | `benchmarks/`, `results/benchmark/` |
 | Dashboard | done | `frontend/`, `screenshots/` |
 | Documentation, report, career material | done | `docs/` |
-| Docker | written, **never built** | Docker is not installed on the development machine |
-| Continuous integration | written, **never run** | Needs the first push |
-| Publication | waiting for approval | [Settings and order of steps](GITHUB_SETUP.md) |
+| Docker | done, built and tested in CI | [Run](https://github.com/MiladMohammadi-AI/planproof/actions/runs/52553439642) |
+| Continuous integration | done, all jobs pass | [Run](https://github.com/MiladMohammadi-AI/planproof/actions/runs/52553439642) |
+| Tag, release, documentation site | waiting for approval | [Settings and order of steps](GITHUB_SETUP.md) |
 
 ## Problems found on the way
 

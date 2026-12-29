@@ -1,9 +1,9 @@
-# GitHub settings to apply at publication
+# GitHub settings
 
-Nothing here has been applied.
+The repository is public and CI passes. The settings below need the web interface of the repository owner.
 
-**Description:** Formal verification and runtime safety for AI agent workflows: TLA+ models checked by TLC, a Z3 runtime monitor with inductive
-proofs, counterexamples and a dashboard.
+**Description:** Selected properties of AI agent workflows, model-checked with TLA+ and TLC and enforced at runtime with Z3. Includes counterexamples,
+reproducible evaluations and an interactive dashboard.
 
 **Website:** the GitHub Pages address, after the documentation has been published.
 
@@ -18,10 +18,7 @@ proofs, counterexamples and a dashboard.
 
 **Branch protection for `main`:** require the CI jobs.
 
-## Order of steps
+## Next steps, each after approval
 
-1. Create an empty public repository and push `main`.
-2. Wait for CI. The Docker job and the Linux runs happen here for the first time.
-3. Fix whatever fails, then add nothing to the README that CI did not show.
-4. Publish the documentation.
-5. Tag `v1.0.0` and create the release from `docs/RELEASE_NOTES.md`.
+1. Publish the documentation.
+2. Tag `v1.0.0` and create the release from `docs/RELEASE_NOTES.md`.
