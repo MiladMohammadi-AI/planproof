@@ -1,0 +1,19 @@
+name: Bug report
+description: Something behaves differently from the specification or the documentation
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes: { label: What happened, description: Include the proposal and the decision from the runtime monitor if there is one. }
+    validations: { required: true }
+  - type: textarea
+    id: expected
+    attributes: { label: What you expected, description: Name the property or rule if you can. }
+    validations: { required: true }
+  - type: textarea
+    id: reproduce
+    attributes: { label: How to reproduce it }
+    validations: { required: true }
+  - type: input
+    id: versions
+    attributes: { label: Versions, description: "Operating system, Python, Java and commit" }

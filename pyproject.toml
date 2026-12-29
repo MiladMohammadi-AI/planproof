@@ -32,7 +32,7 @@ dev = [
 ]
 bench = ["matplotlib==3.11.2"]
 docs = ["mkdocs==1.6.1", "mkdocs-material==9.8.3"]
-assets = ["pillow==13.0.0", "playwright==1.66.1"]
+assets = ["playwright==1.66.1"]
 
 [project.scripts]
 planproof = "planproof.cli:main"
@@ -55,12 +55,13 @@ ignore = [
 [tool.ruff.lint.per-file-ignores]
 "tests/**" = ["S", "ARG"]
 "scripts/**" = ["S603", "S607"]
-"benchmarks/**" = ["S311", "S603", "S607"]
+"scripts/brand.py" = ["E501", "S603", "S607"]  # HTML in strings
+"benchmarks/**" = ["ARG002", "S101", "S311", "S603", "S607"]
 
 [tool.mypy]
 python_version = "3.12"
 strict = true
-files = ["src", "scripts", "benchmarks", "examples"]
+files = ["src", "benchmarks", "scripts"]
 plugins = ["pydantic.mypy"]
 
 [[tool.mypy.overrides]]

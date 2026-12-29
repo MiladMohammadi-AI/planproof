@@ -1,0 +1,129 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "17 5 * * 1"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  static:
+    name: Lint and types
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install -c constraints.txt -e ".[dev]"
+      - run: ruff check .
+      - run: ruff format --check .
+      - run: mypy src benchmarks
+
+  tests:
+    name: Python tests (${{ matrix.group }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - group: formal
+            files: tests/test_formal.py tests/test_cli.py
+          - group: runtime
+            files: --ignore tests/test_formal.py --ignore tests/test_cli.py
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install -c constraints.txt -e ".[dev]"
+      - run: planproof setup-tools
+      - run: pytest -n auto --cov --cov-report=term ${{ matrix.files }}
+
+  model-check:
+    name: TLC and proofs
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install -c constraints.txt -e .
+      - run: planproof setup-tools
+      # Fails if a reference model breaks a property or a faulty model stops failing.
+      - run: planproof check all --parallel 2
+      - run: planproof prove
+      - run: planproof trace-matrix
+      - name: The traceability matrix must be up to date
+        run: git diff --exit-code -- docs/TRACEABILITY.md
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with: { name: tlc-results, path: results/tlc }
+
+  conformance:
+    name: Monitor against the TLC state graphs
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install -c constraints.txt -e .
+      - run: planproof setup-tools
+      - run: planproof conform
+
+  examples:
+    name: Examples
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        example: [refund-agent, access-management, operations-workflow]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install -c constraints.txt -e .
+      - run: python examples/${{ matrix.example }}/run.py
+
+  frontend:
+    name: Dashboard
+    runs-on: ubuntu-latest
+    defaults:
+      run: { working-directory: frontend }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: { node-version: "26", cache: npm, cache-dependency-path: frontend/package-lock.json }
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
+
+  audit:
+    name: Dependency audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install -c constraints.txt pip-audit
+      # Pillow draws our own charts and never opens a foreign image; see SECURITY.md.
+      - run: pip-audit -r constraints.txt --no-deps --disable-pip --ignore-vuln CVE-2026-137940
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: { node-version: "26" }
+      - run: npm audit --audit-level=moderate
+        working-directory: frontend
+
+  docker:
+    name: Docker image and smoke test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: docker compose up --build --detach --wait
+      - run: curl --fail --silent http://127.0.0.1:8000/api/overview
+      - run: docker compose exec -T app planproof check --only MCRefund_small SelfApproval
+      - run: docker compose down --volumes

@@ -1,0 +1,15 @@
+.git
+.github
+.tools
+.venv
+**/node_modules
+**/dist
+**/__pycache__
+site
+docs
+assets
+screenshots
+tests
+benchmarks
+*.db*
+.coverage*

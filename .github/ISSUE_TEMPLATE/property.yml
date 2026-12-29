@@ -1,0 +1,12 @@
+name: Property or model proposal
+description: Suggest a property, a workflow or a faulty variant
+labels: [formal-model]
+body:
+  - type: textarea
+    id: property
+    attributes: { label: Property, description: State it in one precise sentence, or in TLA+. }
+    validations: { required: true }
+  - type: textarea
+    id: why
+    attributes: { label: What could go wrong without it }
+    validations: { required: true }
