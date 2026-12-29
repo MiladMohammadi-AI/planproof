@@ -3,7 +3,7 @@
 **PlanProof: Formal Verification and Runtime Safety for AI Agent Workflows**
 Python, TLA+, TLC, Z3, FastAPI, React, TypeScript, SQLite
 
-An open-source system that verifies the workflow around an AI agent with model checking and enforces the same rules at runtime with an SMT solver.
+An open-source system that model-checks selected properties of the workflow around an AI agent and enforces the corresponding rules at runtime with an SMT solver.
 
 - Modelled three approval workflows in TLA+ and checked 33 safety, liveness and typing properties with TLC over 539,406 distinct states; built 17 faulty
   variants to test the specifications, of which 16 were refuted and one was documented as masked.
@@ -14,4 +14,4 @@ An open-source system that verifies the workflow around an AI agent with model c
 
 ## Short version
 
-Verified three AI agent workflows in TLA+ and enforced the rules at runtime with Z3, including inductive proofs, a comparison of code and model, and a reproducible benchmark.
+Model-checked selected properties of three synthetic agent workflows in TLA+ and enforced the corresponding rules at runtime with Z3, including inductive proofs, a comparison of code and model, and a reproducible benchmark.

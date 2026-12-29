@@ -13,13 +13,15 @@
 </p>
 
 An AI agent can propose anything. PlanProof decides what may actually happen. It models the workflow around the agent in **TLA+**, explores
-that model exhaustively with **TLC**, proves the runtime rules with **Z3**, and refuses every proposal that breaks them.
+finite versions of that model exhaustively with **TLC**, proves with **Z3** that the runtime rules preserve the modelled safety invariants, and refuses every
+proposal that those rules do not allow.
 
 ![An agent swaps the payee after an approval and is refused; TLC's trace shows the same attack](assets/marketing/demo.gif)
 
 > [!IMPORTANT]
-> The language model is **not** verified. Verified are selected properties of three synthetic workflows, inside the
-> [limits stated here](docs/limitations.md).
+> **Checked formally:** 33 selected properties of three synthetic workflows in finite TLA+ models, and the Z3 rules that preserve the safety invariants.
+> **Not proved:** the Python implementation, the behaviour of the AI agent and its language model, and whether the policy itself is right.
+> [Exact limits](docs/limitations.md).
 
 ## The problem
 
@@ -47,7 +49,7 @@ The aim is to show, on workflows small enough to read, which guarantees remain p
 
 | Question | Evidence |
 |---|---|
-| Is the design right? | TLC explored all 539,406 distinct states of 8 finite models: 33 of 33 properties hold |
+| Do the modelled workflows keep their properties? | TLC explored all 539,406 distinct states of 8 finite models: 33 of 33 properties hold |
 | Would a mistake be noticed? | 16 of 17 deliberately faulty models are refuted; the last one shows how a second guard can hide a defect |
 | Do the runtime rules keep the invariants? | 123 of 123 Z3 proof obligations, for any amounts and any number of requests |
 | Does the monitor match the model? | 133,160 decisions compared, 0 mismatches |
@@ -63,10 +65,13 @@ Against 156 hostile and 96 legitimate synthetic proposals:
 | Stateful rules | 0.0% (0/156) | 100.0% (96/96) | 30/30 | 0.0012 ms |
 | **PlanProof (Z3)** | 0.0% (0/156) | 100.0% (96/96) | 30/30 | 2.8 ms |
 
-![Hostile proposals accepted by each guardrail](results/benchmark/charts/unsafe-accepted.png)
+![Hostile proposals accepted by each guardrail](results/benchmark/charts/unsafe-accepted.svg)
 
 **Hand-written stateful rules are as accurate and much faster.** What PlanProof adds is evidence: the rules that run are the rules that are
-proved, and every denial names the violated rule. The data set was written by the author of the rules, and the two language models are small.
+proved, and every denial names the violated rule.
+
+**Read the 0% with care.** The rules, the attacks and the labels come from the same author. The perfect score shows that the monitor follows its own policy on this data
+set. It is not evidence of security against independent attackers. The two language models are small and used with one prompt.
 [All results](docs/results.md), [methodology](docs/methodology.md).
 
 ## Quick start

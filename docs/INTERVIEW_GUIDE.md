@@ -2,7 +2,7 @@
 
 ## 30 seconds
 
-"AI agents propose actions, and sometimes the wrong ones. PlanProof does not try to verify the language model. It verifies the
+"AI agents propose actions, and sometimes the wrong ones. PlanProof does not try to verify the language model. It checks the
 workflow around it. I modelled three workflows in TLA+, checked them exhaustively with TLC, and proved with Z3 that the runtime rules
 keep their safety invariants. Then I compared the running monitor with the model, state by state. If an agent changes the payee after a
 human approved a refund, the action is refused, and the system can say which rule was violated."

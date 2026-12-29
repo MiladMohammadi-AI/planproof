@@ -48,8 +48,10 @@ taken once.
 
 ## Threats to validity
 
-- The author wrote the rules, the attacks and the baselines. The stateful baselines share the author's understanding, and a
-  shared misunderstanding would stay invisible.
+**The rules, the attack patterns, the labels and the baselines share one author.** The perfect score of PlanProof therefore shows agreement with its own policy.
+It does not establish security against attacks that somebody else would write.
+
+- The stateful baselines share the author's understanding, so a shared misunderstanding would stay invisible.
 - The cases are templates with random values. The intervals describe these templates, not real traffic. Cases from the same
   template are not independent, so the intervals are too narrow.
 - Two small models and one prompt are not evidence about language models in general.

@@ -32,7 +32,7 @@
 9. The language model baseline uses two small local models, one prompt per workflow and no examples. It says nothing about
    larger models or better prompts.
 10. The benchmark was written by the author of the rules. It is a regression test with a comparison, not an independent
-    evaluation.
+    evaluation, and its perfect score does not establish security against independent attackers.
 11. The maintenance example is **not** certified safety software and must not be used with real equipment.
 
 12. Not every property has been shown to be able to fail. Thirteen of 33 are violated by a faulty variant, and guard ablation covers twelve more. Without

@@ -115,6 +115,7 @@ export function Benchmarks() {
               <li>Complete hand-written rules decide as well as PlanProof and are much faster. Z3 does not add accuracy at runtime.</li>
               <li>What it adds: the same constraints can be proved to preserve the invariants, and a second query catches a forgotten guard.</li>
               <li>The language models are small, local and used zero-shot. The result does not carry over to larger or tuned models.</li>
+              <li>The rules, the attacks and the labels share one author. A perfect score shows agreement with the policy, not security against independent attackers.</li>
               <li>The hostile cases come from {data.dataset.unsafe / 6} hand-written attack patterns. The intervals describe this dataset, not real traffic.</li>
             </ul>
           </Panel>

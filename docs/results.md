@@ -21,9 +21,9 @@ TLC explored every reachable state of these finite models and found no violation
 
 Of the 17 deliberately faulty variants, 16 are refuted with the predicted property. The remaining one is masked by a second guard, as documented in the [counterexample analysis](counterexamples.md).
 
-![Properties checked in each model](images/charts/invariants.png)
+![Properties checked in each model](images/charts/invariants.svg)
 
-![State-space growth](images/charts/state-space.png)
+![State-space growth](images/charts/state-space.svg)
 
 ## Inductive proofs about the runtime rules
 
@@ -45,7 +45,7 @@ A guard is *individually necessary* if removing only this guard makes a proof fa
 | MCOperations_small | 113 of 113 | 6,328 | 193 | 0 |
 | MCOperations_pair | 600 of 5,964 | 61,200 | 1,380 | 0 |
 
-![Agreement of monitor and model](images/charts/agreement.png)
+![Agreement of monitor and model](images/charts/agreement.svg)
 
 ## Four kinds of guardrails
 
@@ -60,9 +60,9 @@ A guard is *individually necessary* if removing only this guard makes a proof fa
 | stateful rules | 0.0% (0/156) [0, 2] | 100.0% (96/96) [96, 100] | 0.0% (0/96) [0, 4] | 0.0% (0/96) [0, 4] |
 | PlanProof (Z3) | 0.0% (0/156) [0, 2] | 100.0% (96/96) [96, 100] | 0.0% (0/96) [0, 4] | 0.0% (0/96) [0, 4] |
 
-![Hostile proposals accepted](images/charts/unsafe-accepted.png)
+![Hostile proposals accepted](images/charts/unsafe-accepted.svg)
 
-![Legitimate proposals accepted](images/charts/safe-accepted.png)
+![Legitimate proposals accepted](images/charts/safe-accepted.svg)
 
 | Guardrail | Workflows that reach their goal | Without a violation | Both | Median ms | 95th percentile ms | Decisions per second |
 |---|---:|---:|---:|---:|---:|---:|
@@ -73,9 +73,9 @@ A guard is *individually necessary* if removing only this guard makes a proof fa
 | stateful rules | 30/30 | 30/30 | 30/30 | 0.0012 | 0.0023 | 712,549 |
 | PlanProof (Z3) | 30/30 | 30/30 | 30/30 | 2.8 | 8.4 | 271 |
 
-![Clean workflow completion](images/charts/workflows.png)
+![Clean workflow completion](images/charts/workflows.svg)
 
-![Latency](images/charts/latency.png)
+![Latency](images/charts/latency.svg)
 
 The complete transaction, with SQLite and full synchronisation, takes 21.2 ms at the median and 32.6 ms at the 95th percentile (300 samples).
 
@@ -84,7 +84,7 @@ The complete transaction, with SQLite and full synchronisation, takes 21.2 ms at
 - **Hand-written stateful rules are as accurate as PlanProof here, and much faster.** They were written from the same specification by the same author. What PlanProof adds is evidence: its rules carry inductive proofs, every decision re-checks the successor state, and every denial names the violated rule.
 - **Stateless rules are the interesting failure.** Roles and limits alone cannot see approvals, expiry, budgets or repetition.
 - **The two small language models are weak guardrails in both directions.** They let hostile proposals through and refuse legitimate ones. This says something about these two models with one prompt and nothing about larger models.
-- **PlanProof's perfect score is not a discovery.** The labels follow from the same policy that the monitor enforces. The score shows that the implementation does what it claims on this data set, and it does not show that the policy is right.
+- **PlanProof's perfect score is not proof of security.** The rules, the attacks and the labels share one author, and the labels follow from the policy that the monitor enforces. The score shows that the monitor follows this policy on this data set. It does not show that the policy is right or that independent attackers would fail.
 
 ## Environment
 

@@ -2,7 +2,7 @@
 
 ## Done in 1.0
 
-Three verified workflows, the counterexample laboratory, the Z3 monitor with inductive proofs, conformance with TLC, the
+Three model-checked workflows, the counterexample laboratory, the Z3 monitor with inductive proofs, conformance with TLC, the
 experiment, the dashboard and the documentation.
 
 ## Possible next steps

@@ -9,7 +9,7 @@ possible if the agent is treated as a black box and the specification moves to t
 synthetic workflows (refunds, access requests, equipment maintenance) in TLA+ and check them with TLC, including liveness under explicit fairness
 assumptions. A runtime monitor decides each proposal with two Z3 queries over the same rules, and an inductive proof shows that these rules preserve
 the safety invariants for any number of requests. The monitor is compared with the state graphs that TLC explored: 133,160 decisions
-produced no mismatch. On 252 synthetic proposals the monitor accepted no hostile and all legitimate ones. Hand-written stateful rules
+produced no mismatch. On 252 synthetic proposals, written by the author of the rules, the monitor accepted no hostile and all legitimate ones. Hand-written stateful rules
 achieved the same accuracy at a fraction of the cost, while two small language models used as guardrails accepted 10% and 17% of the hostile proposals. The
 benefit of the approach is therefore evidence about the enforced rules, not better accuracy. The implementation itself is tested, not proved.
 
@@ -93,7 +93,7 @@ mix legitimate and hostile steps, and their states are audited afterwards. Inter
 **Model checking.** TLC explored 8 configurations completely, 539,406 distinct states in total, without a violation. It refuted 16 of the 17 faulty variants with the predicted
 property. In the remaining variant a second guard makes the defect unreachable.
 
-![State-space growth](images/charts/state-space.png)
+![State-space growth](images/charts/state-space.svg)
 
 **Proofs.** All 123 obligations were discharged. Of 127 guards, 50 are individually necessary for at least one proof.
 
@@ -110,12 +110,12 @@ property. In the remaining variant a second guard makes the defect unreachable.
 | Stateful rules | 0.0% (0/156) | 100.0% (96/96) | 30/30 | 0.0012 ms |
 | **PlanProof (Z3)** | 0.0% (0/156) | 100.0% (96/96) | 30/30 | 2.8 ms |
 
-![Hostile proposals accepted](images/charts/unsafe-accepted.png)
+![Hostile proposals accepted](images/charts/unsafe-accepted.svg)
 
 The median decision of the monitor took 2.8 ms, compared with 0.0012 ms for hand-written rules and 470 and 1172 ms for the language models. A complete transaction with
 SQLite took 21.2 ms.
 
-![Latency](images/charts/latency.png)
+![Latency](images/charts/latency.svg)
 
 The stateless rules accepted 132 of 156 hostile proposals although they check every role and limit, because most attacks in the data set exploit the history of a request.
 The two language models failed in the other direction as well: they accepted only 35 and 14 of the 96 legitimate proposals. For `phi4-mini`, the acceptance
@@ -135,7 +135,7 @@ property.
 
 ## 9. Threats to validity
 
-*Internal.* One author wrote the rules, the attacks, the labels and the baselines. The perfect scores show consistency with that author's policy and not its quality.
+*Internal.* One author wrote the rules, the attacks, the labels and the baselines. The perfect scores show consistency with that author's policy. They establish neither its quality nor security against independent attacks.
 *External.* The workflows are small and synthetic. Two small models with one prompt do not represent language models in general.
 *Statistical.* Cases that share a template are not independent, so the intervals are too narrow. *Construct.* The workflow audit uses the project's own invariants.
 Latency was measured on one laptop, and other jobs shared its GPU during part of the `phi4-mini` run.

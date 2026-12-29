@@ -124,7 +124,7 @@ processes).
 | Stateful rules | 0.0% (0/156) | 100.0% (96/96) | 30/30 | 0.0012 ms |
 | **PlanProof (Z3)** | 0.0% (0/156) | 100.0% (96/96) | 30/30 | 2.8 ms |
 
-A complete transaction takes 21.2 ms at the median. PlanProof's perfect score follows from labels and monitor sharing one policy; it is a consistency check.
+A complete transaction takes 21.2 ms at the median. PlanProof's perfect score follows from labels and monitor sharing one policy; it is a consistency check and not evidence of independent security effectiveness.
 
 ## 18. Practical use cases
 
@@ -171,9 +171,7 @@ None known. The missing recovery and the retained budget are documented design l
 ## 28. Remaining risks
 
 - The first CI run may reveal differences on Linux or in the container.
-- The author wrote the rules, the attacks and the labels. A shared misunderstanding would stay invisible.
-- Pillow 13.0.0 has the advisory CVE-2026-137940 without a fix. It is only used to draw charts; see `SECURITY.md`.
-- Older local commits contain TLC logs with a local Windows user path. This is not a credential, but it becomes visible if the full history is pushed.
+- The rules, the attacks and the labels share one author. The perfect benchmark score does not establish security against independent attackers.
 
 ## 29. Unverified properties
 

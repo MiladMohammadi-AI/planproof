@@ -23,6 +23,7 @@ State on 2026-12-29: version 1.0.0 is a release candidate. Nothing has been publ
 |---|---|
 | Parallel requests could crash the process, because Z3 expressions were created outside the lock | One lock around every use of Z3, with a regression test that fails on the old code |
 | Liveness traces labelled the final standstill as a clock tick | Named `Stuttering`, with a test |
-| TLC logs contained local paths | Paths are made relative; the logs were recorded again |
+| TLC logs contained local paths | Raw logs are no longer versioned; the JSON results are, and CI keeps the logs as artifacts |
+| Pillow, needed by matplotlib, had an advisory without a fix | Charts are now drawn as SVG with the standard library; both packages are gone |
 | A checkpoint in the learning guide predicted the wrong number of mismatches | Measured and corrected |
 | Several properties had no faulty variant | Guard ablation covers twelve of them; the other eight are listed in the [limitations](limitations.md) |

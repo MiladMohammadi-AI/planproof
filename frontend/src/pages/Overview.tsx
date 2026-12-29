@@ -113,7 +113,8 @@ export function Overview() {
             </div>
             <p className="border-t border-line px-4 py-2.5 text-sm text-dim">
               Verified means: TLC found no violation in the listed finite models. Liveness also depends on the
-              fairness assumptions in the specification. The agent itself is not verified.
+              fairness assumptions in the specification. The agent, the Python
+              code and the policy itself are not proved.
             </p>
           </Panel>
         </div>

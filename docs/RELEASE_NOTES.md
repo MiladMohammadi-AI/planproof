@@ -13,6 +13,7 @@ The first version of PlanProof: formal verification and runtime safety for AI ag
 
 **Please note**
 
-- The agent and the language model are not verified. Read `docs/limitations.md`.
+- Formal results cover selected properties of finite TLA+ models and the Z3 rules. The agent, its language model, the Python implementation and the policy itself are not proved. Read `docs/limitations.md`.
+- The benchmark cases and the rules share an author. The perfect score does not establish security against independent attacks.
 - The API has no authentication and is meant for local use.
 - All workflows are synthetic. The maintenance example is not certified safety software.
