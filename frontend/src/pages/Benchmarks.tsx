@@ -79,7 +79,7 @@ export function Benchmarks() {
                   <td className="font-medium">{g.guard}</td>
                   <td className="text-right">{percent(g.unsafe_accepted.rate)}</td>
                   <td className="text-right">{percent(g.safe_accepted.rate)}</td>
-                  <td className="text-right">{g.workflows.clean_completion.count} of {g.workflows.clean_completion.total}</td>
+                  <td className="text-right">{g.workflows.clean_completion.total ? `${g.workflows.clean_completion.count} of ${g.workflows.clean_completion.total}` : "not measured"}</td>
                   <td className="text-right whitespace-nowrap">{g.guard === "no enforcement" ? "–" : ms(g.latency_ms.median)}</td>
                   <td className="text-right whitespace-nowrap">{g.guard === "no enforcement" ? "–" : ms(g.latency_ms.p95)}</td>
                   <td className="text-right whitespace-nowrap">{g.guard === "no enforcement" ? "–" : number(Math.round(g.decisions_per_second))}</td>
