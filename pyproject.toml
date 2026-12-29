@@ -65,7 +65,7 @@ files = ["src", "benchmarks", "scripts"]
 plugins = ["pydantic.mypy"]
 
 [[tool.mypy.overrides]]
-module = ["z3.*", "matplotlib.*"]
+module = ["z3.*", "matplotlib.*", "markdown.*"]
 ignore_missing_imports = true
 follow_imports = "skip"
 
