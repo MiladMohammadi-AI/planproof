@@ -1,0 +1,76 @@
+site_name: PlanProof
+site_description: Formal verification and runtime safety for AI agent workflows with TLA+, TLC and Z3
+site_author: Milad Mohammadi
+repo_name: MiladMohammadi-AI/planproof
+repo_url: https://github.com/MiladMohammadi-AI/planproof
+edit_uri: ""
+copyright: MIT License, Copyright 2026 Milad Mohammadi
+theme:
+  name: material
+  logo: images/mark.svg
+  favicon: images/mark.svg
+  font: false
+  palette:
+    scheme: slate
+    primary: custom
+    accent: custom
+  features: [navigation.sections, navigation.top, navigation.footer, content.code.copy, search.highlight, toc.follow]
+extra_css: [stylesheets/brand.css]
+hooks: [scripts/mkdocs_hooks.py]
+plugins: [search]
+validation:
+  links:
+    anchors: warn
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc: { permalink: true }
+  - pymdownx.details
+  - pymdownx.highlight
+  - pymdownx.inlinehilite
+  - pymdownx.snippets: { base_path: ["."], check_paths: true }
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+nav:
+  - Home: index.md
+  - Getting Started: getting-started.md
+  - Learn:
+      - Formal Methods Fundamentals: fundamentals.md
+      - TLA+ Tutorial: tla-tutorial.md
+      - TLC Model Checking: tlc-model-checking.md
+      - Z3 Runtime Verification: z3-runtime-verification.md
+      - Learning Guide: LEARNING_GUIDE.md
+  - Design:
+      - Architecture: architecture.md
+      - Decisions: decisions.md
+      - Safety Properties: safety-properties.md
+      - Liveness Properties: liveness-properties.md
+      - Traceability: TRACEABILITY.md
+  - Evidence:
+      - Workflow Examples: workflow-examples.md
+      - Counterexample Analysis: counterexamples.md
+      - Experimental Methodology: methodology.md
+      - Evaluation Results: results.md
+      - Research Report: RESEARCH_REPORT.md
+  - Reference:
+      - API Reference: api.md
+      - Limitations: limitations.md
+      - FAQ: faq.md
+  - Project:
+      - Contributing: contributing.md
+      - Changelog: changelog.md
+      - Roadmap: ROADMAP.md
+      - Acceptance Criteria: ACCEPTANCE_CRITERIA.md
+exclude_docs: |
+  LINKEDIN_POST.md
+  CV_DESCRIPTION.md
+  INTERVIEW_GUIDE.md
+  GITHUB_SETUP.md
+  PROGRESS.md
+  FINAL_REPORT.md
+  RELEASE_NOTES.md

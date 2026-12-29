@@ -1,0 +1,28 @@
+# Progress
+
+State on 2026-12-29: version 1.0.0 is a release candidate. Nothing has been published.
+
+| Phase | State | Evidence |
+|---|---|---|
+| Plan, criteria, architecture | done | [Roadmap](ROADMAP.md), [criteria](ACCEPTANCE_CRITERIA.md), [architecture](architecture.md) |
+| TLA+ models and faulty variants | done | `specs/`, `counterexamples/`, `results/tlc/` |
+| Z3 monitor and inductive proofs | done | `src/planproof/engine/`, `results/proofs.json` |
+| Transactional runtime and API | done | `src/planproof/runtime/`, `src/planproof/api/` |
+| Correspondence and traceability | done | `results/conformance.json`, [matrix](TRACEABILITY.md) |
+| Examples | done | `examples/` |
+| Experiment | done | `benchmarks/`, `results/benchmark/` |
+| Dashboard | done | `frontend/`, `screenshots/` |
+| Documentation, report, career material | done | `docs/` |
+| Docker | written, **never built** | Docker is not installed on the development machine |
+| Continuous integration | written, **never run** | Needs the first push |
+| Publication | waiting for approval | [Settings and order of steps](GITHUB_SETUP.md) |
+
+## Problems found on the way
+
+| Problem | Resolution |
+|---|---|
+| Parallel requests could crash the process, because Z3 expressions were created outside the lock | One lock around every use of Z3, with a regression test that fails on the old code |
+| Liveness traces labelled the final standstill as a clock tick | Named `Stuttering`, with a test |
+| TLC logs contained local paths | Paths are made relative; the logs were recorded again |
+| A checkpoint in the learning guide predicted the wrong number of mismatches | Measured and corrected |
+| Several properties had no faulty variant | Guard ablation covers twelve of them; the other eight are listed in the [limitations](limitations.md) |
