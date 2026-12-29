@@ -1,0 +1,48 @@
+@import "tailwindcss";
+@import "@fontsource/ibm-plex-sans/400.css";
+@import "@fontsource/ibm-plex-sans/500.css";
+@import "@fontsource/ibm-plex-sans/600.css";
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/ibm-plex-mono/500.css";
+
+@theme {
+  --font-sans: "IBM Plex Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --color-ground: #0b0f19;
+  --color-panel: #111726;
+  --color-raised: #182036;
+  --color-line: #263049;
+  --color-ink: #e8ebf4;
+  --color-dim: #a3adc4;
+  --color-violet: #a78bfa;
+  --color-violet-deep: #6d3ff0;
+  --color-cyan: #22d3ee;
+  --color-ok: #34d399;
+  --color-no: #fb7185;
+  --color-wait: #fbbf24;
+}
+
+@layer base {
+  html { color-scheme: dark; background: var(--color-ground); }
+  body { color: var(--color-ink); font-family: var(--font-sans); font-size: 15px; }
+  h1, h2, h3 { text-wrap: balance; }
+  button:not(:disabled), select, summary { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--color-cyan); outline-offset: 2px; }
+}
+
+@layer components {
+  .field {
+    @apply w-full rounded-md border border-line bg-ground px-2.5 py-1.5 text-ink disabled:opacity-50;
+  }
+  .button {
+    @apply rounded-md border border-line bg-raised px-3 py-1.5 font-medium hover:border-dim disabled:cursor-not-allowed disabled:opacity-45;
+  }
+  .button-main { @apply border-violet-deep bg-violet-deep text-white hover:border-violet; }
+  .grid-table { @apply w-full border-collapse text-left text-sm; }
+  .grid-table th { @apply border-b border-line px-3 py-2 font-medium whitespace-nowrap text-dim; }
+  .grid-table td { @apply border-b border-line/60 px-3 py-2 align-top; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
