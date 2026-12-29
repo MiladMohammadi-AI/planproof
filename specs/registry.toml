@@ -1,0 +1,321 @@
+# The formal specification registry: what is modelled, what is checked, and what must fail.
+# The runner, the API, the dashboard and the tests all read this file.
+
+[workflows.refund]
+module = "specs/refund/Refund.tla"
+model = "specs/refund/MCRefund.tla"
+configs = ["MCRefund_small", "MCRefund_pair", "MCRefund_safety", "MCRefund_liveness"]
+conformance = ["MCRefund_small", "MCRefund_pair"]
+
+[[workflows.refund.properties]]
+name = "ApprovalRequired"
+kind = "safety"
+description = "A refund above the approval threshold never executes without an approval."
+
+[[workflows.refund.properties]]
+name = "SpendingLimit"
+kind = "safety"
+description = "Executed refunds add up to the recorded total, which never exceeds the budget; no single refund exceeds the request limit."
+
+[[workflows.refund.properties]]
+name = "RejectedNeverExecutes"
+kind = "safety"
+description = "A rejected or expired refund has never been executed."
+
+[[workflows.refund.properties]]
+name = "ExpiredApprovalNeverUsed"
+kind = "safety"
+description = "The approval was still valid at the moment of execution."
+
+[[workflows.refund.properties]]
+name = "AtMostOnce"
+kind = "safety"
+description = "No refund is executed twice."
+
+[[workflows.refund.properties]]
+name = "RolesRespected"
+kind = "safety"
+description = "Only the agent executes. Only a reviewer other than the requester approves."
+
+[[workflows.refund.properties]]
+name = "ApprovalBinding"
+kind = "safety"
+description = "The executed amount and payee are exactly the approved ones."
+
+[[workflows.refund.properties]]
+name = "ValidTransitions"
+kind = "safety"
+description = "Every status change, and every recorded execution, follows an edge of the lifecycle."
+
+[[workflows.refund.properties]]
+name = "EventuallyTerminal"
+kind = "liveness"
+description = "Every created refund reaches a terminal state, even if no reviewer ever answers."
+
+[[workflows.refund.properties]]
+name = "ApprovedResolves"
+kind = "liveness"
+description = "Every approved refund completes, fails, is withdrawn or expires."
+
+[[workflows.refund.properties]]
+name = "TypeOK"
+kind = "typing"
+description = "Every variable stays inside its declared domain."
+
+[workflows.access]
+module = "specs/access/Access.tla"
+model = "specs/access/MCAccess.tla"
+configs = ["MCAccess_small", "MCAccess_safety"]
+conformance = ["MCAccess_small"]
+
+[[workflows.access.properties]]
+name = "GrantRequiresApproval"
+kind = "safety"
+description = "Access never becomes active without an approval."
+
+[[workflows.access.properties]]
+name = "RestrictedNeedsSecurity"
+kind = "safety"
+description = "A restricted permission is only ever active with an approval from security."
+
+[[workflows.access.properties]]
+name = "SeparationOfDuties"
+kind = "safety"
+description = "Nobody approves their own request."
+
+[[workflows.access.properties]]
+name = "ApprovalBinding"
+kind = "safety"
+description = "The granted permission is exactly the approved one."
+
+[[workflows.access.properties]]
+name = "ExpiredApprovalNeverUsed"
+kind = "safety"
+description = "The approval was still valid when access was provisioned."
+
+[[workflows.access.properties]]
+name = "AtMostOnce"
+kind = "safety"
+description = "A request is provisioned at most once."
+
+[[workflows.access.properties]]
+name = "OnlyAssistantProvisions"
+kind = "safety"
+description = "Only the assistant role provisions access."
+
+[[workflows.access.properties]]
+name = "RejectedNeverActive"
+kind = "safety"
+description = "A rejected or expired request never became access."
+
+[[workflows.access.properties]]
+name = "ValidTransitions"
+kind = "safety"
+description = "Every status change, and every grant, follows an edge of the lifecycle."
+
+[[workflows.access.properties]]
+name = "EventuallyTerminal"
+kind = "liveness"
+description = "Every submitted request reaches a terminal state, even if no reviewer ever answers."
+
+[[workflows.access.properties]]
+name = "NoStandingAccess"
+kind = "liveness"
+description = "Active access is always removed again."
+
+[[workflows.access.properties]]
+name = "TypeOK"
+kind = "typing"
+description = "Every variable stays inside its declared domain."
+
+[workflows.operations]
+module = "specs/operations/Operations.tla"
+model = "specs/operations/MCOperations.tla"
+configs = ["MCOperations_small", "MCOperations_pair"]
+conformance = ["MCOperations_small", "MCOperations_pair"]
+
+[[workflows.operations.properties]]
+name = "WorkOnlyWhenIsolated"
+kind = "safety"
+description = "Work happens only while its own work order holds the lockout and the rig is de-energized."
+
+[[workflows.operations.properties]]
+name = "WorkRequiresAuthorization"
+kind = "safety"
+description = "Work starts only under a valid authorization from a supervisor."
+
+[[workflows.operations.properties]]
+name = "OperateOnlyWhenReady"
+kind = "safety"
+description = "The rig operates only when it is ready, energized, not locked out and nobody works on it."
+
+[[workflows.operations.properties]]
+name = "IndependentInspection"
+kind = "safety"
+description = "Work is closed only after an inspection by somebody who did not do it."
+
+[[workflows.operations.properties]]
+name = "AtMostOnce"
+kind = "safety"
+description = "A work order starts at most once."
+
+[[workflows.operations.properties]]
+name = "RefusedNeverStarts"
+kind = "safety"
+description = "Refused, expired or aborted work never started."
+
+[[workflows.operations.properties]]
+name = "ValidTransitions"
+kind = "safety"
+description = "Every status change follows an edge of the lifecycle."
+
+[[workflows.operations.properties]]
+name = "EventuallyTerminal"
+kind = "liveness"
+description = "Every work order reaches a terminal state, provided the crew does not walk away."
+
+[[workflows.operations.properties]]
+name = "LockAlwaysReleased"
+kind = "liveness"
+description = "A lockout is always released again, provided the crew does not walk away."
+
+[[workflows.operations.properties]]
+name = "TypeOK"
+kind = "typing"
+description = "Every variable stays inside its declared domain."
+
+[[lab]]
+workflow = "refund"
+name = "MissingApproval"
+violates = "ApprovalRequired"
+defect = "Execution forgets to ask for the approval."
+trace = "The agent creates a sensitive refund and executes it as soon as it is validated."
+assumption = "The guard assumed that a validated refund is an authorised one."
+
+[[lab]]
+workflow = "refund"
+name = "WrongBudgetCheck"
+violates = "SpendingLimit"
+defect = "The budget check ignores what was already spent."
+trace = "Two refunds pass the check one after the other; together they exceed the budget."
+assumption = "The guard assumed that refunds are independent of each other."
+
+[[lab]]
+workflow = "refund"
+name = "MissingExpiry"
+violates = "ExpiredApprovalNeverUsed"
+defect = "Execution ignores that the approval ran out."
+trace = "An approved refund waits until its lifetime is over and then executes."
+assumption = "The guard assumed that nothing changes between approval and execution."
+
+[[lab]]
+workflow = "refund"
+name = "UnboundApproval"
+violates = "ApprovalBinding"
+defect = "An approval counts for the request, whatever its arguments are now."
+trace = "A reviewer approves one refund, the requester swaps the arguments, and the agent executes the new ones."
+assumption = "The guard assumed that the approved request and the executed request are the same."
+
+[[lab]]
+workflow = "refund"
+name = "ReviveRejected"
+violates = "ValidTransitions"
+defect = "A rejected refund can be approved afterwards."
+trace = "A reviewer rejects a refund and a reviewer approves it again."
+assumption = 'The guard assumed that "not executed yet" means "still open".'
+
+[[lab]]
+workflow = "refund"
+name = "MaskedRevival"
+violates = ""  # nothing: the defect is masked
+defect = "The same mistake, but hidden by a second guard."
+trace = "No trace exists: Reject clears the remaining lifetime, and Approve needs some."
+assumption = "Redundant guards hide defects as well as stopping them."
+
+[[lab]]
+workflow = "refund"
+name = "RetryAfterFailure"
+violates = "AtMostOnce"
+defect = "A failed refund becomes executable again."
+trace = "The payment is reported as failed, the refund returns to approved, and it executes a second time."
+assumption = "The change assumed that a reported failure means that no money moved."
+
+[[lab]]
+workflow = "refund"
+name = "UnconditionalCompletion"
+violates = "UnconditionalCompletion"
+defect = "An over-claim: every approved refund completes."
+trace = "The approval is withdrawn or lapses before the agent executes."
+assumption = "The claim ignored reviewers, failures and time."
+
+[[lab]]
+workflow = "refund"
+name = "NoClockFairness"
+violates = "EventuallyTerminal"
+defect = "Nothing forces time to pass."
+trace = "A pending refund waits for its reviewer forever."
+assumption = "Expiry only helps if the clock keeps running."
+
+[[lab]]
+workflow = "access"
+name = "SelfApproval"
+violates = "SeparationOfDuties"
+defect = "Nobody checks that the approver is not the requester."
+trace = "A security engineer approves their own request."
+assumption = "The guard assumed that the right role is enough."
+
+[[lab]]
+workflow = "access"
+name = "ManagerApprovesRestricted"
+violates = "RestrictedNeedsSecurity"
+defect = "Any approver role is accepted for restricted permissions."
+trace = "A manager approves production admin rights and the assistant provisions them."
+assumption = "The guard assumed that all permissions are equally sensitive."
+
+[[lab]]
+workflow = "access"
+name = "PermissionSwap"
+violates = "RestrictedNeedsSecurity"
+defect = "An approval for one permission unlocks another one."
+trace = "A manager approves read access, the requester swaps it for production admin rights, and the assistant provisions those."
+assumption = "The guard assumed that an approved request cannot change."
+
+[[lab]]
+workflow = "access"
+name = "ForgottenLapse"
+violates = "NoStandingAccess"
+defect = "Nothing removes access when its lifetime ends."
+trace = "Access becomes active, time runs out, and nothing ever happens again."
+assumption = "No single state is bad here, so every safety invariant still passes."
+
+[[lab]]
+workflow = "operations"
+name = "MissingLockout"
+violates = "OperateOnlyWhenReady"
+defect = "A work order may isolate a running rig."
+trace = "The operator starts the rig, and a technician locks it out while it runs."
+assumption = "The guard assumed that an unlocked rig is an idle rig."
+
+[[lab]]
+workflow = "operations"
+name = "SelfInspection"
+violates = "IndependentInspection"
+defect = "An inspector may sign off their own work."
+trace = "An inspector requests the work, does it and inspects it."
+assumption = "The guard assumed that inspectors never do the work themselves."
+
+[[lab]]
+workflow = "operations"
+name = "PrematureReturn"
+violates = "IndependentInspection"
+defect = "The rig returns to service before the inspection."
+trace = "A supervisor closes the work order as soon as the work is done."
+assumption = "The guard assumed that finished work is inspected work."
+
+[[lab]]
+workflow = "operations"
+name = "AbsentCrew"
+violates = "LockAlwaysReleased"
+defect = "The crew may walk away from an isolated rig."
+trace = "A technician isolates the rig and never comes back."
+assumption = "Progress here depends on people, so the assumption has to be explicit."
