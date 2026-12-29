@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import dataclasses
 import re
+from itertools import pairwise
 
 import pytest
 
@@ -39,6 +40,11 @@ def test_faulty_models_fail_as_predicted(config):
     if config.expected_violation:
         assert result.trace[0]["action"] == "Init"
         assert len(result.trace) > 1
+    for before, after in pairwise(result.trace):
+        assert (before["state"] == after["state"]) == (after["action"] == "Stuttering")
+    assert (result.loop == "stuttering") == any(
+        step["action"] == "Stuttering" for step in result.trace
+    )
 
 
 @needs_tlc

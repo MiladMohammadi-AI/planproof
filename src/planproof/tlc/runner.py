@@ -60,10 +60,12 @@ def read_trace(path: Path) -> list[dict[str, Any]]:
     for before, action, after in data["action"]:
         if not steps:
             steps.append({"action": "Init", "parameters": {}, "state": before[1]})
+        # TLC repeats the previous action for the final step of a behaviour that stands still.
+        moved = before[1] != after[1]
         steps.append(
             {
-                "action": action["name"],
-                "parameters": action.get("context", {}),
+                "action": action["name"] if moved else "Stuttering",
+                "parameters": action.get("context", {}) if moved else {},
                 "state": after[1],
             }
         )

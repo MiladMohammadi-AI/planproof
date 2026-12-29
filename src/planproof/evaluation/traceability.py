@@ -94,6 +94,8 @@ def build_matrix() -> list[Row]:
                 notes = "At runtime Schema.validate rejects values outside their domain."
             elif prop.name == "ValidTransitions":
                 notes = "Proved per action as the obligation edges(action)."
+            elif not guards:
+                notes = "Several guards cover this; no single one is necessary."
             rows.append(
                 Row(
                     workflow=key,
@@ -164,7 +166,7 @@ def write_matrix() -> int:
                 "<br>".join(r.model_checks) or "-",
                 "<br>".join(f"`{i}`" for i in r.invariants) or "-",
                 _link(r.python),
-                "<br>".join(f"`{g}`" for g in r.guards) or "-",
+                "<br>".join(f"`{g}`" for g in r.guards) or r.notes,
                 "<br>".join(f"[{t.split('::')[1]}](../{t.split('::')[0]})" for t in r.tests) or "-",
                 "<br>".join(r.lab) or "-",
             ]
