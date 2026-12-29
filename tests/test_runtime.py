@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import multiprocessing
 import sqlite3
+import subprocess
+import sys
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 
 import pytest
@@ -216,3 +218,39 @@ def test_tools_run_only_for_allowed_actions(refund):
     refund.must("create", AGENT, amount=300, payee="carol")
     executor.execute(execute())
     assert calls == []
+
+
+def test_z3_survives_parallel_use():
+    """Z3's shared context crashes the process if two threads touch it at once.
+
+    The threads describe workflows, decide and build monitors at the same time.  They run
+    in a process of their own, because a failure can be an access violation.
+    """
+    code = """
+from concurrent.futures import ThreadPoolExecutor
+from planproof.api.app import describe
+from planproof.engine.monitor import Monitor
+from planproof.workflows import REFUND, WORKFLOWS
+
+monitor = Monitor(REFUND)
+state = {**REFUND.full.defaults(), "id": "r", "status": "validated", "amount": 5}
+
+def job(n):
+    if n % 4 == 0:
+        return len(describe(list(WORKFLOWS.values())[n % 3])["actions"]) > 0
+    if n % 4 == 1:
+        return bool(Monitor(REFUND).workflow)
+    amount = 5 if n % 4 == 2 else 900
+    decision = monitor.decide(
+        {**state, "amount": amount}, "begin_execute",
+        {"actor": "refund-agent", "role": "agent"}, REFUND.config_defaults,
+    )
+    return decision.outcome.value == ("allowed" if amount == 5 else "guard_violated")
+
+with ThreadPoolExecutor(8) as pool:
+    assert all(pool.map(job, range(80)))
+"""
+    result = subprocess.run(
+        [sys.executable, "-c", code], capture_output=True, text=True, timeout=120
+    )
+    assert result.returncode == 0, result.stderr[-2000:]

@@ -26,7 +26,7 @@ from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, String
 
 from planproof import __version__
 from planproof.engine.definition import Scope, Workflow
-from planproof.engine.schema import Z3_LOCK
+from planproof.engine.schema import uses_z3
 from planproof.paths import project_root
 from planproof.registry import load_registry
 from planproof.runtime.demo import TOOLS, open_service, reset_demo
@@ -60,70 +60,70 @@ class AdvanceBody(BaseModel):
 
 
 @cache
+@uses_z3
 def action_edges(key: str) -> dict[str, list[tuple[str, str]]]:
     """Ask Z3 which lifecycle edges each action can realise."""
     workflow = WORKFLOWS[key]
     s, after = workflow.full.view("s"), workflow.full.view("after")
     c = workflow.config.view("c")
     found: dict[str, list[tuple[str, str]]] = {}
-    with Z3_LOCK:
-        for action in workflow.actions:
-            if action.scope is Scope.SHARED:
-                continue
-            p = workflow.param_schema(action).view("p")
-            solver = z3.Solver()
-            solver.add(*(g.formula for g in workflow.all_guards(action, s, p, c)))
-            solver.add(*workflow.transition(action, s, p, c, after))
-            found[action.name] = [
-                (a, b)
-                for a, b in sorted(workflow.edges)
-                if solver.check(s.status == workflow.status[a], after.status == workflow.status[b])
-                == z3.sat
-            ]
+    for action in workflow.actions:
+        if action.scope is Scope.SHARED:
+            continue
+        p = workflow.param_schema(action).view("p")
+        solver = z3.Solver()
+        solver.add(*(g.formula for g in workflow.all_guards(action, s, p, c)))
+        solver.add(*workflow.transition(action, s, p, c, after))
+        found[action.name] = [
+            (a, b)
+            for a, b in sorted(workflow.edges)
+            if solver.check(s.status == workflow.status[a], after.status == workflow.status[b])
+            == z3.sat
+        ]
     return found
 
 
+@uses_z3
 def describe(workflow: Workflow) -> dict[str, Any]:
     s, p, c = workflow.full.view("s"), None, workflow.config.view("c")
     actions = []
     edges = action_edges(workflow.key)
-    with Z3_LOCK:
-        for action in workflow.actions:
-            p = workflow.param_schema(action).view("p")
-            actions.append(
-                {
-                    "name": action.name,
-                    "tla": action.tla,
-                    "description": action.description,
-                    "scope": action.scope.value,
-                    "system": action.system,
-                    "protected": action.protected,
-                    "needs_version": action.needs_version,
-                    "params": [
-                        {"name": f.name, "kind": f.kind.value}
-                        for f in action.params
-                        if f.name != "restricted"  # derived by the runtime
-                    ],
-                    "guards": [
-                        {
-                            "name": g.name,
-                            "reason": g.reason,
-                            "formula": " ".join(str(g.formula).split()),
-                        }
-                        for g in workflow.all_guards(action, s, p, c)
-                    ],
-                    "edges": edges.get(action.name, []),
-                }
-            )
-        invariants = [
+    for action in workflow.actions:
+        p = workflow.param_schema(action).view("p")
+        actions.append(
             {
-                "name": i.name,
-                "description": i.description,
-                "tla": i.tla,
-                "formula": " ".join(str(i.formula(s, c)).split()),
+                "name": action.name,
+                "tla": action.tla,
+                "description": action.description,
+                "scope": action.scope.value,
+                "system": action.system,
+                "protected": action.protected,
+                "needs_version": action.needs_version,
+                "params": [
+                    {"name": f.name, "kind": f.kind.value}
+                    for f in action.params
+                    if f.name != "restricted"  # derived by the runtime
+                ],
+                "guards": [
+                    {
+                        "name": g.name,
+                        "reason": g.reason,
+                        "formula": " ".join(str(g.formula).split()),
+                    }
+                    for g in workflow.all_guards(action, s, p, c)
+                ],
+                "edges": edges.get(action.name, []),
             }
-            for i in workflow.invariants
-        ]
+        )
+    invariants = [
+        {
+            "name": i.name,
+            "description": i.description,
+            "tla": i.tla,
+            "formula": " ".join(str(i.formula(s, c)).split()),
+        }
+        for i in workflow.invariants
+    ]
     return {
         "key": workflow.key,
         "title": workflow.title,
@@ -138,6 +138,11 @@ def describe(workflow: Workflow) -> dict[str, Any]:
         "actions": actions,
         "invariants": invariants,
     }
+
+
+@cache
+def descriptions() -> list[dict[str, Any]]:
+    return [describe(w) for w in WORKFLOWS.values()]
 
 
 def saved(name: str) -> Any:
@@ -234,7 +239,7 @@ def create_app(database: Path | None = None) -> FastAPI:
 
     @app.get("/api/workflows")
     def workflows() -> list[dict[str, Any]]:
-        return [describe(w) for w in WORKFLOWS.values()]
+        return descriptions()
 
     @app.get("/api/workflows/{key}/requests")
     def requests(key: WorkflowKey) -> dict[str, Any]:

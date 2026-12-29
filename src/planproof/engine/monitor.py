@@ -33,7 +33,6 @@ import z3
 from planproof.engine.definition import Action, Guard, Workflow
 from planproof.engine.schema import (
     NOBODY,
-    Z3_LOCK,
     Fact,
     Interner,
     Pinner,
@@ -42,6 +41,7 @@ from planproof.engine.schema import (
     State,
     View,
     read,
+    uses_z3,
 )
 
 
@@ -111,12 +111,12 @@ class _Compiled:
 
 
 class Monitor:
+    @uses_z3
     def __init__(self, workflow: Workflow, timeout_ms: int = 1000) -> None:
         self.workflow = workflow
         self.timeout_ms = timeout_ms
         self._pinner = Pinner()
-        with Z3_LOCK:
-            self._compiled = {a.name: self._compile(a) for a in workflow.actions}
+        self._compiled = {a.name: self._compile(a) for a in workflow.actions}
 
     def _compile(self, action: Action) -> _Compiled:
         w = self.workflow
@@ -147,16 +147,26 @@ class Monitor:
     ) -> Decision:
         """Decide without side effects.  Never raises: every failure is a denial."""
         started = time.perf_counter()
-        try:
-            decision = self._decide(state, action, params, config)
-        except SchemaError as error:
-            decision = denied(action, Outcome.MALFORMED, f"Malformed proposal: {error}.")
-        except Exception as error:  # fail closed on anything unforeseen
-            decision = denied(
-                action, Outcome.SOLVER_ERROR, f"Verification failed: {type(error).__name__}."
-            )
+        decision = self._fail_closed(state, action, params, config)
         elapsed = (time.perf_counter() - started) * 1000
         return Decision(**{**decision.__dict__, "latency_ms": elapsed})
+
+    @uses_z3
+    def _fail_closed(
+        self,
+        state: Mapping[str, object],
+        action: str,
+        params: Mapping[str, object],
+        config: Mapping[str, object],
+    ) -> Decision:
+        try:
+            return self._decide(state, action, params, config)
+        except SchemaError as error:
+            return denied(action, Outcome.MALFORMED, f"Malformed proposal: {error}.")
+        except Exception as error:  # whatever went wrong, the answer is no
+            return denied(
+                action, Outcome.SOLVER_ERROR, f"Verification failed: {type(error).__name__}."
+            )
 
     def _decide(
         self,
@@ -175,21 +185,20 @@ class Monitor:
         # The induction proofs assume that actors and requests are somebody and something.
         if param_values["actor"] == NOBODY or state_values.get("id") == NOBODY:
             raise SchemaError(f"{NOBODY!r} cannot name an actor or a request")
-        with Z3_LOCK:
-            interner = Interner()
-            pin = self._pinner.pin
-            facts = [
-                *pin(compiled.state, compiled.s, state_values, interner),
-                *pin(compiled.params, compiled.p, param_values, interner),
-                *pin(w.config, compiled.c, config_values, interner),
-            ]
-            solver = compiled.solver
-            solver.push()
-            try:
-                solver.add([f.formula for f in facts])
-                return self._solve(compiled, facts, interner)
-            finally:
-                solver.pop()
+        interner = Interner()
+        pin = self._pinner.pin
+        facts = [
+            *pin(compiled.state, compiled.s, state_values, interner),
+            *pin(compiled.params, compiled.p, param_values, interner),
+            *pin(w.config, compiled.c, config_values, interner),
+        ]
+        solver = compiled.solver
+        solver.push()
+        try:
+            solver.add([f.formula for f in facts])
+            return self._solve(compiled, facts, interner)
+        finally:
+            solver.pop()
 
     def _solve(self, compiled: _Compiled, facts: list[Fact], interner: Interner) -> Decision:
         name, solver = compiled.action.name, compiled.solver

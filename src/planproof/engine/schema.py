@@ -3,9 +3,10 @@
 from __future__ import annotations
 
 import threading
-from collections.abc import Iterable, Mapping
+from collections.abc import Callable, Iterable, Mapping
 from dataclasses import dataclass
 from enum import Enum
+from functools import wraps
 from typing import Any
 
 import z3
@@ -13,8 +14,26 @@ import z3
 Value = int | bool | str
 State = dict[str, Value]
 
-#: Z3's default context is not thread safe; every solver call takes this lock.
-Z3_LOCK = threading.RLock()
+_Z3_LOCK = threading.RLock()
+
+
+def uses_z3[**P, R](function: Callable[P, R]) -> Callable[P, R]:
+    """Let only one thread at a time run functions that touch Z3.
+
+    Z3's default context is not thread safe, and that includes creating *and freeing*
+    expressions.  A ``with`` block inside a function would release the lock before the
+    local expressions are freed.  Here the function has returned, and its locals are gone,
+    before the lock is released.  The result must therefore not contain expressions,
+    unless the caller holds the lock or keeps them alive.
+    """
+
+    @wraps(function)
+    def locked(*args: P.args, **kwargs: P.kwargs) -> R:
+        with _Z3_LOCK:
+            return function(*args, **kwargs)
+
+    return locked
+
 
 #: Identifier that stands for "nobody" or "nothing", as in the TLA+ models.
 NOBODY = "none"

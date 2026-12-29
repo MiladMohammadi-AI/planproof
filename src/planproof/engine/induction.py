@@ -28,7 +28,7 @@ from typing import Any
 import z3
 
 from planproof.engine.definition import Action, Scope, Workflow
-from planproof.engine.schema import NOBODY, Z3_LOCK, Kind, Schema, View
+from planproof.engine.schema import NOBODY, Kind, Schema, View, uses_z3
 
 
 @dataclass(frozen=True)
@@ -77,6 +77,7 @@ def _defaults(schema: Schema, view: View, skip: tuple[str, ...] = ()) -> list[An
 
 
 class Prover:
+    @uses_z3
     def __init__(self, workflow: Workflow, timeout_ms: int = 20_000) -> None:
         self.w = workflow
         self.timeout_ms = timeout_ms
@@ -121,16 +122,17 @@ class Prover:
         verdict = "proved" if result == z3.sat else "refuted" if result == z3.unsat else "unknown"
         return Obligation(self.w.key, name, verdict, elapsed)
 
+    @uses_z3
     def prove(self) -> list[Obligation]:
-        with Z3_LOCK:
-            i, _ = self._views()
-            initial = [*_typing(self.w.full, i), *_defaults(self.w.full, i, skip=("id",))]
-            obligations = [self._prove("init", [*initial, i.id != 0], self._invariant(i))]
-            for action in self.w.actions:
-                obligations += self._prove_action(action)
-            obligations.append(self._prove_time())
-            return obligations
+        i, _ = self._views()
+        initial = [*_typing(self.w.full, i), *_defaults(self.w.full, i, skip=("id",))]
+        obligations = [self._prove("init", [*initial, i.id != 0], self._invariant(i))]
+        for action in self.w.actions:
+            obligations += self._prove_action(action)
+        obligations.append(self._prove_time())
+        return obligations
 
+    @uses_z3
     def ablate(self) -> list[Ablation]:
         """Remove each guard in turn and record which guarantees it was protecting.
 
@@ -138,24 +140,21 @@ class Prover:
         invariants, i.e. the guard is redundant for safety (defence in depth) or
         serves a purpose that no invariant expresses.
         """
-        with Z3_LOCK:
-            results = []
-            for action in self.w.actions:
-                p = self.w.param_schema(action).view("p")
-                i, _ = self._views()
-                for guard in self.w.all_guards(action, i, p, self.c):
-                    broken = set()
-                    together = self._prove_action(action, without=guard.name)
-                    if any(o.result != "proved" for o in together):
-                        broken = {
-                            o.name.rsplit("/", 1)[-1]
-                            for o in self._prove_action(action, without=guard.name, each=True)
-                            if o.result != "proved"
-                        }
-                    results.append(
-                        Ablation(self.w.key, action.name, guard.name, tuple(sorted(broken)))
-                    )
-            return results
+        results = []
+        for action in self.w.actions:
+            p = self.w.param_schema(action).view("p")
+            i, _ = self._views()
+            for guard in self.w.all_guards(action, i, p, self.c):
+                broken = set()
+                together = self._prove_action(action, without=guard.name)
+                if any(o.result != "proved" for o in together):
+                    broken = {
+                        o.name.rsplit("/", 1)[-1]
+                        for o in self._prove_action(action, without=guard.name, each=True)
+                        if o.result != "proved"
+                    }
+                results.append(Ablation(self.w.key, action.name, guard.name, tuple(sorted(broken))))
+        return results
 
     def _goals(
         self, name: str, view: View, *, shared_only: bool = False, each: bool
