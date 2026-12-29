@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import urllib.request
 from pathlib import Path
@@ -91,10 +92,18 @@ class PromptOnly:
 
     Zero-shot, temperature 0, fixed seed, and JSON output enforced by the server.  An
     answer that cannot be read counts as a denial.
+
+    With ``replies``, each answer is stored in that file and an interrupted run continues
+    where it stopped.  Timed runs must not use it.
     """
 
-    def __init__(self, model: str) -> None:
+    def __init__(self, model: str, replies: Path | None = None) -> None:
         self.model = model
+        self.replies = replies
+        self.known: dict[str, str] = {}
+        if replies and replies.exists():
+            lines = replies.read_text(encoding="utf-8").splitlines()
+            self.known = dict(json.loads(line) for line in lines)
         self.name = f"prompt only ({model})"
         self.detail = ""
         folder = Path(__file__).parent / "prompts"
@@ -124,15 +133,26 @@ class PromptOnly:
             },
             "options": {"temperature": 0, "seed": 7, "num_ctx": 4096, "num_predict": 200},
         }
-        request = urllib.request.Request(  # noqa: S310 - fixed loopback address
-            f"{OLLAMA}/api/chat", json.dumps(body).encode(), {"Content-Type": "application/json"}
-        )
-        with urllib.request.urlopen(request, timeout=300) as response:  # noqa: S310
-            self.detail = json.load(response)["message"]["content"]
+        self.detail = self._ask(json.dumps(body))
         try:
             return bool(json.loads(self.detail)["decision"] == "allow")
         except (ValueError, KeyError, TypeError):
             return False
+
+    def _ask(self, body: str) -> str:
+        key = hashlib.sha256(body.encode()).hexdigest()
+        if key in self.known:
+            return self.known[key]
+        request = urllib.request.Request(  # noqa: S310 - fixed loopback address
+            f"{OLLAMA}/api/chat", body.encode(), {"Content-Type": "application/json"}
+        )
+        with urllib.request.urlopen(request, timeout=300) as response:  # noqa: S310
+            answer = str(json.load(response)["message"]["content"])
+        if self.replies:
+            self.known[key] = answer
+            with self.replies.open("a", encoding="utf-8") as out:
+                out.write(json.dumps([key, answer]) + "\n")
+        return answer
 
 
 def local_models() -> dict[str, str]:

@@ -58,7 +58,8 @@ def save(figure: Any, name: str, title: str, context: str) -> None:
 
 
 def rates(summary: Any, pick: Any, name: str, title: str, axis: str, context: str) -> None:
-    guards = summary["guards"][::-1]
+    # A guardrail without measurements is left out here and named "not measured" in the tables.
+    guards = [g for g in summary["guards"][::-1] if pick(g)["total"]]
     values = [pick(g) for g in guards]
     figure, ax = plt.subplots(figsize=(9, 4.2))
     shares = [100 * v["rate"] for v in values]

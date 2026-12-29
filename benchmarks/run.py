@@ -2,7 +2,7 @@
 
     python -m benchmarks.run guards            decisions and workflows, no language model
     python -m benchmarks.run llm MODEL         the same with a local Ollama model
-    python -m benchmarks.run llm-workflows MODEL   only its workflows, which are not timed
+    python -m benchmarks.run llm-workflows MODEL   only its workflows; continues after a stop
     python -m benchmarks.run service           latency of complete transactions
     python -m benchmarks.run scaling           state-space growth with TLC
     python -m benchmarks.run summary           combine all raw files into summary.json
@@ -287,9 +287,11 @@ def part_llm(model: str, *, decisions: bool = True) -> None:
     models = local_models()
     if model not in models:
         raise SystemExit(f"{model} is not available in Ollama; installed: {sorted(models)}")
-    guard = PromptOnly(model)
     if decisions:
-        write_csv(f"decisions-llm-{slug(model)}.csv", decide_all(guard, 1))
+        write_csv(f"decisions-llm-{slug(model)}.csv", decide_all(PromptOnly(model), 1))
+    replies = RESULTS.parents[1] / ".tools" / f"replies-{slug(model)}.jsonl"
+    replies.parent.mkdir(exist_ok=True)
+    guard = PromptOnly(model, replies)
     write_csv(f"episodes-llm-{slug(model)}.csv", run_episodes(guard))
     (RESULTS / f"model-{slug(model)}.json").write_text(
         json.dumps({"name": model, "digest": models[model]}) + "\n", encoding="utf-8", newline="\n"
