@@ -40,10 +40,10 @@ A guard is *individually necessary* if removing only this guard makes a proof fa
 | Model | States compared | Decisions | Allowed | Mismatches |
 |---|---:|---:|---:|---:|
 | MCRefund_small | 514 of 514 | 20,046 | 885 | 0 |
-| MCRefund_pair | 600 of 5,892 | 24,000 | 1,308 | 0 |
+| MCRefund_pair | 600 of 5,892 | 24,000 | 1,305 | 0 |
 | MCAccess_small | 502 of 502 | 21,586 | 1,131 | 0 |
 | MCOperations_small | 113 of 113 | 6,328 | 193 | 0 |
-| MCOperations_pair | 600 of 5,964 | 61,200 | 1,380 | 0 |
+| MCOperations_pair | 600 of 5,964 | 61,200 | 1,438 | 0 |
 
 ![Agreement of monitor and model](images/charts/agreement.svg)
 

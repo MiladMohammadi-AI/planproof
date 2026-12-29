@@ -328,7 +328,8 @@ def check(
     graph: StateGraph | None = None,
 ) -> Report:
     graph = graph or export_graph(config)
-    nodes = sorted(graph.states)
+    # TLC numbers the states differently in each run, so the sample is drawn by content.
+    nodes = sorted(graph.states, key=lambda n: str(graph.states[n]))
     exhaustive = len(nodes) <= max_states
     if not exhaustive:
         nodes = random.Random(SEED).sample(nodes, max_states)  # noqa: S311

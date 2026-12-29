@@ -23,9 +23,9 @@
    "states_compared": 600,
    "exhaustive": false,
    "decisions": 24000,
-   "distinct_decisions": 14520,
-   "allowed": 1308,
-   "denied": 22692,
+   "distinct_decisions": 15140,
+   "allowed": 1305,
+   "denied": 22695,
    "time_steps": 286,
    "mismatches": [],
    "agreement": 1.0
@@ -65,10 +65,10 @@
    "states_compared": 600,
    "exhaustive": false,
    "decisions": 61200,
-   "distinct_decisions": 37042,
-   "allowed": 1380,
-   "denied": 59820,
-   "time_steps": 534,
+   "distinct_decisions": 36388,
+   "allowed": 1438,
+   "denied": 59762,
+   "time_steps": 540,
    "mismatches": [],
    "agreement": 1.0
   }
