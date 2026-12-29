@@ -172,7 +172,7 @@ def results_dir() -> Path:
 
 
 def _portable(log: str) -> str:
-    """Keep local paths and process details out of versioned logs."""
+    """Keep local paths and process details out of the saved logs."""
     root = str(project_root())
     for spelling in (root, root.replace("\\", "/")):
         log = log.replace(spelling, ".")

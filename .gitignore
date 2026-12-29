@@ -21,3 +21,5 @@ states/
 test-results/
 *.egg-info/
 build/
+# Raw TLC output holds machine details; the JSON files next to it are the record.
+results/tlc/**/*.log

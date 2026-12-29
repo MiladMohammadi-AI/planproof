@@ -50,7 +50,7 @@ export function ModelChecking() {
                   on the queue: {number(selected.states_left)}. {selected.tlc_version}.
                 </p>
               </Panel>
-              <Panel title="Bounds" aside={<a className="text-sm text-violet hover:underline" href={`/api/model-checks/${selected.config}/log`}>TLC log</a>}>
+              <Panel title="Bounds" aside={selected.has_log && <a className="text-sm text-violet hover:underline" href={`/api/model-checks/${selected.config}/log`}>TLC log</a>}>
                 <ul className="p-4 font-mono text-sm leading-6">
                   {selected.constants.map((c) => <li key={c}>{c}</li>)}
                 </ul>

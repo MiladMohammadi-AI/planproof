@@ -102,6 +102,7 @@ export interface TlcResult {
   depth: number | null;
   duration_seconds: number;
   tlc_version: string;
+  has_log?: boolean;
   workers: number;
   trace: TraceStep[];
   loop: string | null;

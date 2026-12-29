@@ -121,9 +121,20 @@ def test_evidence_and_sources(client):
     assert all(case["result"]["as_expected"] for case in lab)
     for name in ("proofs", "conformance", "traceability"):
         assert client.get(f"/api/evidence/{name}").status_code == 200
-    assert "Model checking completed" in client.get("/api/model-checks/MCRefund_small/log").text
-    assert client.get("/api/model-checks/nope/log").status_code == 404
     assert client.get("/api/evidence/secrets").status_code == 422
+
+
+def test_log_is_offered_only_if_it_exists(client, tmp_path, monkeypatch):
+    monkeypatch.setattr("planproof.api.app.results_dir", lambda: tmp_path)
+    log = "/api/model-checks/MCRefund_small/log"
+    assert client.get(log).status_code == 404
+    assert client.get("/api/model-checks/nope/log").status_code == 404
+    assert not any(c["has_log"] for c in client.get("/api/model-checks").json())
+    (tmp_path / "models").mkdir()
+    (tmp_path / "models" / "MCRefund_small.log").write_text("Model checking completed.")
+    assert client.get(log).text == "Model checking completed."
+    offered = [c["config"] for c in client.get("/api/model-checks").json() if c["has_log"]]
+    assert offered == ["MCRefund_small"]
 
 
 def test_foreign_hosts_are_refused(client):

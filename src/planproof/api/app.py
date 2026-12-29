@@ -331,7 +331,12 @@ def create_app(database: Path | None = None) -> FastAPI:
 
     @app.get("/api/model-checks")
     def model_checks() -> list[dict[str, Any]]:
-        return [asdict(r) for r in load_results() if not r.lab]
+        folder = results_dir() / "models"
+        return [
+            {**asdict(r), "has_log": (folder / f"{r.config}.log").is_file()}
+            for r in load_results()
+            if not r.lab
+        ]
 
     @app.get("/api/model-checks/{name}/log", response_class=PlainTextResponse)
     def model_check_log(name: Name) -> str:
@@ -341,7 +346,7 @@ def create_app(database: Path | None = None) -> FastAPI:
             raise HTTPException(404, "unknown configuration") from None
         file = results_dir() / ("lab" if config.is_lab else "models") / f"{config.name}.log"
         if not file.is_file():
-            raise HTTPException(404, "this configuration has not been run")
+            raise HTTPException(404, "no log here; planproof check writes it")
         return file.read_text(encoding="utf-8")
 
     @app.get("/api/lab")
