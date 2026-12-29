@@ -5,7 +5,7 @@ RUN npm ci
 COPY frontend/ ./
 RUN npm run build
 
-FROM python:3.12-slim
+FROM python:3.15-slim
 ENV PYTHONUNBUFFERED=1 PLANPROOF_ROOT=/app PLANPROOF_DB=/data/planproof.db
 WORKDIR /app
 COPY pyproject.toml constraints.txt README.md LICENSE ./
