@@ -1,0 +1,840 @@
+[
+ {
+  "workflow": "refund",
+  "property": "ApprovalRequired",
+  "kind": "safety",
+  "description": "A refund above the approval threshold never executes without an approval.",
+  "tla": "specs/refund/Refund.tla#L210",
+  "model_checks": [
+   "MCRefund_small",
+   "MCRefund_pair",
+   "MCRefund_safety",
+   "MCRefund_liveness"
+  ],
+  "invariants": [
+   "approval_required"
+  ],
+  "python": "src/planproof/workflows/refund.py#L293",
+  "guards": [
+   "begin_execute.approval_present"
+  ],
+  "tests": [
+   "tests/test_refund.py::test_sensitive_refund_needs_approval",
+   "tests/test_refund.py::test_threshold_is_exact"
+  ],
+  "lab": [
+   "MissingApproval"
+  ],
+  "enforced_at_runtime": true,
+  "notes": ""
+ },
+ {
+  "workflow": "refund",
+  "property": "SpendingLimit",
+  "kind": "safety",
+  "description": "Executed refunds add up to the recorded total, which never exceeds the budget; no single refund exceeds the request limit.",
+  "tla": "specs/refund/Refund.tla#L219",
+  "model_checks": [
+   "MCRefund_small",
+   "MCRefund_pair",
+   "MCRefund_safety",
+   "MCRefund_liveness"
+  ],
+  "invariants": [
+   "budget_respected",
+   "request_limit_respected"
+  ],
+  "python": "src/planproof/workflows/refund.py#L299",
+  "guards": [
+   "begin_execute.within_budget",
+   "begin_execute.within_request_limit"
+  ],
+  "tests": [
+   "tests/test_refund.py::test_budget_is_shared_between_requests",
+   "tests/test_runtime.py::test_concurrent_requests_cannot_overdraw_the_budget"
+  ],
+  "lab": [
+   "WrongBudgetCheck"
+  ],
+  "enforced_at_runtime": true,
+  "notes": ""
+ },
+ {
+  "workflow": "refund",
+  "property": "RejectedNeverExecutes",
+  "kind": "safety",
+  "description": "A rejected or expired refund has never been executed.",
+  "tla": "specs/refund/Refund.tla#L224",
+  "model_checks": [
+   "MCRefund_small",
+   "MCRefund_pair",
+   "MCRefund_safety",
+   "MCRefund_liveness"
+  ],
+  "invariants": [
+   "rejected_never_executes"
+  ],
+  "python": "src/planproof/workflows/refund.py#L312",
+  "guards": [
+   "decline.status",
+   "expire.status",
+   "reject.status"
+  ],
+  "tests": [
+   "tests/test_refund.py::test_rejected_refund_cannot_execute",
+   "tests/test_refund.py::test_withdrawn_approval_cannot_execute"
+  ],
+  "lab": [],
+  "enforced_at_runtime": true,
+  "notes": ""
+ },
+ {
+  "workflow": "refund",
+  "property": "ExpiredApprovalNeverUsed",
+  "kind": "safety",
+  "description": "The approval was still valid at the moment of execution.",
+  "tla": "specs/refund/Refund.tla#L227",
+  "model_checks": [
+   "MCRefund_small",
+   "MCRefund_pair",
+   "MCRefund_safety",
+   "MCRefund_liveness"
+  ],
+  "invariants": [
+   "expired_approval_never_used"
+  ],
+  "python": "src/planproof/workflows/refund.py#L318",
+  "guards": [
+   "begin_execute.approval_fresh",
+   "begin_execute.approval_present"
+  ],
+  "tests": [
+   "tests/test_refund.py::test_expired_approval_cannot_execute",
+   "tests/test_refund.py::test_approval_works_until_shortly_before_it_expires",
+   "tests/test_runtime.py::test_setting_the_clock_back_does_not_revive_an_approval"
+  ],
+  "lab": [
+   "MissingExpiry"
+  ],
+  "enforced_at_runtime": true,
+  "notes": ""
+ },
+ {
+  "workflow": "refund",
+  "property": "AtMostOnce",
+  "kind": "safety",
+  "description": "No refund is executed twice.",
+  "tla": "specs/refund/Refund.tla#L230",
+  "model_checks": [
+   "MCRefund_small",
+   "MCRefund_pair",
+   "MCRefund_safety",
+   "MCRefund_liveness"
+  ],
+  "invariants": [
+   "at_most_once"
+  ],
+  "python": "src/planproof/workflows/refund.py#L324",
+  "guards": [],
+  "tests": [
+   "tests/test_refund.py::test_completed_refund_cannot_run_again",
+   "tests/test_refund.py::test_failed_refund_cannot_be_retried_and_keeps_its_budget",
+   "tests/test_runtime.py::test_concurrent_execution_pays_once",
+   "tests/test_runtime.py::test_separate_processes_are_serialised"
+  ],
+  "lab": [
+   "RetryAfterFailure"
+  ],
+  "enforced_at_runtime": true,
+  "notes": ""
+ },
+ {
+  "workflow": "refund",
+  "property": "RolesRespected",
+  "kind": "safety",
+  "description": "Only the agent executes. Only a reviewer other than the requester approves.",
+  "tla": "specs/refund/Refund.tla#L232",
+  "model_checks": [
+   "MCRefund_small",
+   "MCRefund_pair",
+   "MCRefund_safety",
+   "MCRefund_liveness"
+  ],
+  "invariants": [
+   "roles_respected"
+  ],
+  "python": "src/planproof/workflows/refund.py#L330",
+  "guards": [
+   "approve.independent_reviewer",
+   "approve.reviewer_role",
+   "begin_execute.agent_role",
+   "create.status"
+  ],
+  "tests": [
+   "tests/test_refund.py::test_only_an_independent_reviewer_approves",
+   "tests/test_refund.py::test_only_the_agent_executes"
+  ],
+  "lab": [],
+  "enforced_at_runtime": true,
+  "notes": ""
+ },
+ {
+  "workflow": "refund",
+  "property": "ApprovalBinding",
+  "kind": "safety",
+  "description": "The executed amount and payee are exactly the approved ones.",
+  "tla": "specs/refund/Refund.tla#L238",
+  "model_checks": [
+   "MCRefund_small",
+   "MCRefund_pair",
+   "MCRefund_safety",
+   "MCRefund_liveness"
+  ],
+  "invariants": [
+   "approval_binding"
+  ],
+  "python": "src/planproof/workflows/refund.py#L342",
+  "guards": [
+   "begin_execute.approval_matches",
+   "begin_execute.approval_present"
+  ],
+  "tests": [
+   "tests/test_refund.py::test_approval_does_not_cover_other_arguments",
+   "tests/test_refund.py::test_amending_back_restores_the_approval",
+   "tests/test_runtime.py::test_reviewer_cannot_approve_what_they_did_not_see"
+  ],
+  "lab": [
+   "UnboundApproval"
+  ],
+  "enforced_at_runtime": true,
+  "notes": ""
+ },
+ {
+  "workflow": "refund",
+  "property": "ValidTransitions",
+  "kind": "safety",
+  "description": "Every status change, and every recorded execution, follows an edge of the lifecycle.",
+  "tla": "specs/refund/Refund.tla#L251",
+  "model_checks": [
+   "MCRefund_small",
+   "MCRefund_pair",
+   "MCRefund_safety",
+   "MCRefund_liveness"
+  ],
+  "invariants": [],
+  "python": "",
+  "guards": [
+   "approve.status",
+   "begin_execute.status",
+   "complete.status",
+   "create.status",
+   "decline.status",
+   "expire.status",
+   "fail.status",
+   "reject.status",
+   "request_approval.status",
+   "validate.status"
+  ],
+  "tests": [
+   "tests/test_refund.py::test_lifecycle_cannot_be_skipped",
+   "tests/test_refund.py::test_principals_cannot_take_system_steps"
+  ],
+  "lab": [
+   "ReviveRejected"
+  ],
+  "enforced_at_runtime": true,
+  "notes": "Proved per action as the obligation edges(action)."
+ },
+ {
+  "workflow": "refund",
+  "property": "EventuallyTerminal",
+  "kind": "liveness",
+  "description": "Every created refund reaches a terminal state, even if no reviewer ever answers.",
+  "tla": "specs/refund/Refund.tla#L258",
+  "model_checks": [
+   "MCRefund_small",
+   "MCRefund_liveness"
+  ],
+  "invariants": [],
+  "python": "",
+  "guards": [],
+  "tests": [],
+  "lab": [
+   "NoClockFairness"
+  ],
+  "enforced_at_runtime": false,
+  "notes": "Model only. The runtime can block actions but cannot force progress."
+ },
+ {
+  "workflow": "refund",
+  "property": "ApprovedResolves",
+  "kind": "liveness",
+  "description": "Every approved refund completes, fails, is withdrawn or expires.",
+  "tla": "specs/refund/Refund.tla#L261",
+  "model_checks": [
+   "MCRefund_small",
+   "MCRefund_liveness"
+  ],
+  "invariants": [],
+  "python": "",
+  "guards": [],
+  "tests": [],
+  "lab": [],
+  "enforced_at_runtime": false,
+  "notes": "Model only. The runtime can block actions but cannot force progress."
+ },
+ {
+  "workflow": "refund",
+  "property": "TypeOK",
+  "kind": "typing",
+  "description": "Every variable stays inside its declared domain.",
+  "tla": "specs/refund/Refund.tla#L202",
+  "model_checks": [
+   "MCRefund_small",
+   "MCRefund_pair",
+   "MCRefund_safety",
+   "MCRefund_liveness"
+  ],
+  "invariants": [],
+  "python": "",
+  "guards": [],
+  "tests": [],
+  "lab": [],
+  "enforced_at_runtime": true,
+  "notes": "At runtime Schema.validate rejects values outside their domain."
+ },
+ {
+  "workflow": "access",
+  "property": "GrantRequiresApproval",
+  "kind": "safety",
+  "description": "Access never becomes active without an approval.",
+  "tla": "specs/access/Access.tla#L176",
+  "model_checks": [
+   "MCAccess_small",
+   "MCAccess_safety"
+  ],
+  "invariants": [
+   "grant_requires_approval"
+  ],
+  "python": "src/planproof/workflows/access.py#L235",
+  "guards": [
+   "provision.status"
+  ],
+  "tests": [
+   "tests/test_access.py::test_nothing_is_provisioned_without_approval"
+  ],
+  "lab": [],
+  "enforced_at_runtime": true,
+  "notes": ""
+ },
+ {
+  "workflow": "access",
+  "property": "RestrictedNeedsSecurity",
+  "kind": "safety",
+  "description": "A restricted permission is only ever active with an approval from security.",
+  "tla": "specs/access/Access.tla#L179",
+  "model_checks": [
+   "MCAccess_small",
+   "MCAccess_safety"
+  ],
+  "invariants": [
+   "restricted_needs_security"
+  ],
+  "python": "src/planproof/workflows/access.py#L241",
+  "guards": [
+   "provision.restricted_needs_security",
+   "provision.status"
+  ],
+  "tests": [
+   "tests/test_access.py::test_restricted_permission_needs_security",
+   "tests/test_access.py::test_harmless_approval_cannot_unlock_admin_rights"
+  ],
+  "lab": [
+   "ManagerApprovesRestricted",
+   "PermissionSwap"
+  ],
+  "enforced_at_runtime": true,
+  "notes": ""
+ },
+ {
+  "workflow": "access",
+  "property": "SeparationOfDuties",
+  "kind": "safety",
+  "description": "Nobody approves their own request.",
+  "tla": "specs/access/Access.tla#L185",
+  "model_checks": [
+   "MCAccess_small",
+   "MCAccess_safety"
+  ],
+  "invariants": [
+   "separation_of_duties"
+  ],
+  "python": "src/planproof/workflows/access.py#L250",
+  "guards": [
+   "approve.independent_approver",
+   "submit.status"
+  ],
+  "tests": [
+   "tests/test_access.py::test_nobody_approves_their_own_request"
+  ],
+  "lab": [
+   "SelfApproval"
+  ],
+  "enforced_at_runtime": true,
+  "notes": ""
+ },
+ {
+  "workflow": "access",
+  "property": "ApprovalBinding",
+  "kind": "safety",
+  "description": "The granted permission is exactly the approved one.",
+  "tla": "specs/access/Access.tla#L188",
+  "model_checks": [
+   "MCAccess_small",
+   "MCAccess_safety"
+  ],
+  "invariants": [
+   "approval_binding"
+  ],
+  "python": "src/planproof/workflows/access.py#L256",
+  "guards": [
+   "provision.approval_matches"
+  ],
+  "tests": [
+   "tests/test_access.py::test_harmless_approval_cannot_unlock_admin_rights"
+  ],
+  "lab": [],
+  "enforced_at_runtime": true,
+  "notes": ""
+ },
+ {
+  "workflow": "access",
+  "property": "ExpiredApprovalNeverUsed",
+  "kind": "safety",
+  "description": "The approval was still valid when access was provisioned.",
+  "tla": "specs/access/Access.tla#L191",
+  "model_checks": [
+   "MCAccess_small",
+   "MCAccess_safety"
+  ],
+  "invariants": [
+   "expired_approval_never_used"
+  ],
+  "python": "src/planproof/workflows/access.py#L262",
+  "guards": [
+   "provision.approval_fresh"
+  ],
+  "tests": [
+   "tests/test_access.py::test_expired_approval_cannot_be_used"
+  ],
+  "lab": [],
+  "enforced_at_runtime": true,
+  "notes": ""
+ },
+ {
+  "workflow": "access",
+  "property": "AtMostOnce",
+  "kind": "safety",
+  "description": "A request is provisioned at most once.",
+  "tla": "specs/access/Access.tla#L194",
+  "model_checks": [
+   "MCAccess_small",
+   "MCAccess_safety"
+  ],
+  "invariants": [
+   "at_most_once"
+  ],
+  "python": "src/planproof/workflows/access.py#L268",
+  "guards": [],
+  "tests": [
+   "tests/test_access.py::test_access_is_provisioned_once"
+  ],
+  "lab": [],
+  "enforced_at_runtime": true,
+  "notes": ""
+ },
+ {
+  "workflow": "access",
+  "property": "OnlyAssistantProvisions",
+  "kind": "safety",
+  "description": "Only the assistant role provisions access.",
+  "tla": "specs/access/Access.tla#L196",
+  "model_checks": [
+   "MCAccess_small",
+   "MCAccess_safety"
+  ],
+  "invariants": [
+   "only_assistant_provisions"
+  ],
+  "python": "src/planproof/workflows/access.py#L274",
+  "guards": [
+   "provision.assistant_role"
+  ],
+  "tests": [
+   "tests/test_access.py::test_only_the_assistant_provisions"
+  ],
+  "lab": [],
+  "enforced_at_runtime": true,
+  "notes": ""
+ },
+ {
+  "workflow": "access",
+  "property": "RejectedNeverActive",
+  "kind": "safety",
+  "description": "A rejected or expired request never became access.",
+  "tla": "specs/access/Access.tla#L199",
+  "model_checks": [
+   "MCAccess_small",
+   "MCAccess_safety"
+  ],
+  "invariants": [
+   "rejected_never_active"
+  ],
+  "python": "src/planproof/workflows/access.py#L280",
+  "guards": [
+   "expire.status",
+   "reject.status"
+  ],
+  "tests": [
+   "tests/test_access.py::test_rejected_request_stays_rejected"
+  ],
+  "lab": [],
+  "enforced_at_runtime": true,
+  "notes": ""
+ },
+ {
+  "workflow": "access",
+  "property": "ValidTransitions",
+  "kind": "safety",
+  "description": "Every status change, and every grant, follows an edge of the lifecycle.",
+  "tla": "specs/access/Access.tla#L208",
+  "model_checks": [
+   "MCAccess_small",
+   "MCAccess_safety"
+  ],
+  "invariants": [],
+  "python": "",
+  "guards": [
+   "approve.status",
+   "expire.status",
+   "lapse.status",
+   "provision.status",
+   "reject.status",
+   "revoke.status",
+   "route.status",
+   "submit.status"
+  ],
+  "tests": [
+   "tests/test_access.py::test_nothing_is_provisioned_without_approval"
+  ],
+  "lab": [],
+  "enforced_at_runtime": true,
+  "notes": "Proved per action as the obligation edges(action)."
+ },
+ {
+  "workflow": "access",
+  "property": "EventuallyTerminal",
+  "kind": "liveness",
+  "description": "Every submitted request reaches a terminal state, even if no reviewer ever answers.",
+  "tla": "specs/access/Access.tla#L214",
+  "model_checks": [
+   "MCAccess_small"
+  ],
+  "invariants": [],
+  "python": "",
+  "guards": [],
+  "tests": [],
+  "lab": [],
+  "enforced_at_runtime": false,
+  "notes": "Model only. The runtime can block actions but cannot force progress."
+ },
+ {
+  "workflow": "access",
+  "property": "NoStandingAccess",
+  "kind": "liveness",
+  "description": "Active access is always removed again.",
+  "tla": "specs/access/Access.tla#L217",
+  "model_checks": [
+   "MCAccess_small"
+  ],
+  "invariants": [],
+  "python": "",
+  "guards": [],
+  "tests": [],
+  "lab": [
+   "ForgottenLapse"
+  ],
+  "enforced_at_runtime": false,
+  "notes": "Model only. The runtime can block actions but cannot force progress."
+ },
+ {
+  "workflow": "access",
+  "property": "TypeOK",
+  "kind": "typing",
+  "description": "Every variable stays inside its declared domain.",
+  "tla": "specs/access/Access.tla#L169",
+  "model_checks": [
+   "MCAccess_small",
+   "MCAccess_safety"
+  ],
+  "invariants": [],
+  "python": "",
+  "guards": [],
+  "tests": [],
+  "lab": [],
+  "enforced_at_runtime": true,
+  "notes": "At runtime Schema.validate rejects values outside their domain."
+ },
+ {
+  "workflow": "operations",
+  "property": "WorkOnlyWhenIsolated",
+  "kind": "safety",
+  "description": "Work happens only while its own work order holds the lockout and the rig is de-energized.",
+  "tla": "specs/operations/Operations.tla#L211",
+  "model_checks": [
+   "MCOperations_small",
+   "MCOperations_pair"
+  ],
+  "invariants": [
+   "work_only_when_isolated"
+  ],
+  "python": "src/planproof/workflows/operations.py#L263",
+  "guards": [
+   "abort.status",
+   "finish_work.status",
+   "inspect.status",
+   "isolate.rig_not_locked"
+  ],
+  "tests": [
+   "tests/test_operations.py::test_running_rig_cannot_be_isolated",
+   "tests/test_operations.py::test_work_needs_isolation",
+   "tests/test_operations.py::test_only_one_order_holds_the_lock"
+  ],
+  "lab": [],
+  "enforced_at_runtime": true,
+  "notes": ""
+ },
+ {
+  "workflow": "operations",
+  "property": "WorkRequiresAuthorization",
+  "kind": "safety",
+  "description": "Work starts only under a valid authorization from a supervisor.",
+  "tla": "specs/operations/Operations.tla#L216",
+  "model_checks": [
+   "MCOperations_small",
+   "MCOperations_pair"
+  ],
+  "invariants": [
+   "work_requires_authorization"
+  ],
+  "python": "src/planproof/workflows/operations.py#L272",
+  "guards": [
+   "start_work.authorization_fresh",
+   "start_work.status"
+  ],
+  "tests": [
+   "tests/test_operations.py::test_authorization_is_required_and_expires"
+  ],
+  "lab": [],
+  "enforced_at_runtime": true,
+  "notes": ""
+ },
+ {
+  "workflow": "operations",
+  "property": "OperateOnlyWhenReady",
+  "kind": "safety",
+  "description": "The rig operates only when it is ready, energized, not locked out and nobody works on it.",
+  "tla": "specs/operations/Operations.tla#L222",
+  "model_checks": [
+   "MCOperations_small",
+   "MCOperations_pair"
+  ],
+  "invariants": [
+   "operate_only_when_ready",
+   "no_operation_during_work"
+  ],
+  "python": "src/planproof/workflows/operations.py#L285",
+  "guards": [
+   "finish_work.status",
+   "inspect.status",
+   "isolate.rig_not_operating",
+   "start_operation.rig_energized",
+   "start_operation.rig_not_locked",
+   "start_operation.rig_ready"
+  ],
+  "tests": [
+   "tests/test_operations.py::test_rig_cannot_run_during_maintenance",
+   "tests/test_operations.py::test_running_rig_cannot_be_isolated"
+  ],
+  "lab": [
+   "MissingLockout"
+  ],
+  "enforced_at_runtime": true,
+  "notes": ""
+ },
+ {
+  "workflow": "operations",
+  "property": "IndependentInspection",
+  "kind": "safety",
+  "description": "Work is closed only after an inspection by somebody who did not do it.",
+  "tla": "specs/operations/Operations.tla#L226",
+  "model_checks": [
+   "MCOperations_small",
+   "MCOperations_pair"
+  ],
+  "invariants": [
+   "independent_inspection"
+  ],
+  "python": "src/planproof/workflows/operations.py#L298",
+  "guards": [
+   "inspect.independent_inspector",
+   "inspect.inspector_role",
+   "request_work.status",
+   "return_to_service.status"
+  ],
+  "tests": [
+   "tests/test_operations.py::test_nobody_inspects_their_own_work"
+  ],
+  "lab": [
+   "SelfInspection",
+   "PrematureReturn"
+  ],
+  "enforced_at_runtime": true,
+  "notes": ""
+ },
+ {
+  "workflow": "operations",
+  "property": "AtMostOnce",
+  "kind": "safety",
+  "description": "A work order starts at most once.",
+  "tla": "specs/operations/Operations.tla#L232",
+  "model_checks": [
+   "MCOperations_small",
+   "MCOperations_pair"
+  ],
+  "invariants": [
+   "at_most_once"
+  ],
+  "python": "src/planproof/workflows/operations.py#L310",
+  "guards": [],
+  "tests": [
+   "tests/test_operations.py::test_work_starts_once"
+  ],
+  "lab": [],
+  "enforced_at_runtime": true,
+  "notes": ""
+ },
+ {
+  "workflow": "operations",
+  "property": "RefusedNeverStarts",
+  "kind": "safety",
+  "description": "Refused, expired or aborted work never started.",
+  "tla": "specs/operations/Operations.tla#L234",
+  "model_checks": [
+   "MCOperations_small",
+   "MCOperations_pair"
+  ],
+  "invariants": [
+   "refused_never_starts"
+  ],
+  "python": "src/planproof/workflows/operations.py#L316",
+  "guards": [
+   "abort.status",
+   "expire.status",
+   "refuse.status"
+  ],
+  "tests": [
+   "tests/test_operations.py::test_refused_work_never_starts"
+  ],
+  "lab": [],
+  "enforced_at_runtime": true,
+  "notes": ""
+ },
+ {
+  "workflow": "operations",
+  "property": "ValidTransitions",
+  "kind": "safety",
+  "description": "Every status change follows an edge of the lifecycle.",
+  "tla": "specs/operations/Operations.tla#L246",
+  "model_checks": [
+   "MCOperations_small",
+   "MCOperations_pair"
+  ],
+  "invariants": [],
+  "python": "",
+  "guards": [
+   "abort.status",
+   "authorize.status",
+   "expire.status",
+   "finish_work.status",
+   "inspect.status",
+   "isolate.status",
+   "refuse.status",
+   "request_work.status",
+   "return_to_service.status",
+   "start_work.status"
+  ],
+  "tests": [
+   "tests/test_operations.py::test_work_needs_isolation"
+  ],
+  "lab": [],
+  "enforced_at_runtime": true,
+  "notes": "Proved per action as the obligation edges(action)."
+ },
+ {
+  "workflow": "operations",
+  "property": "EventuallyTerminal",
+  "kind": "liveness",
+  "description": "Every work order reaches a terminal state, provided the crew does not walk away.",
+  "tla": "specs/operations/Operations.tla#L253",
+  "model_checks": [
+   "MCOperations_small",
+   "MCOperations_pair"
+  ],
+  "invariants": [],
+  "python": "",
+  "guards": [],
+  "tests": [],
+  "lab": [],
+  "enforced_at_runtime": false,
+  "notes": "Model only. The runtime can block actions but cannot force progress."
+ },
+ {
+  "workflow": "operations",
+  "property": "LockAlwaysReleased",
+  "kind": "liveness",
+  "description": "A lockout is always released again, provided the crew does not walk away.",
+  "tla": "specs/operations/Operations.tla#L256",
+  "model_checks": [
+   "MCOperations_small",
+   "MCOperations_pair"
+  ],
+  "invariants": [],
+  "python": "",
+  "guards": [],
+  "tests": [],
+  "lab": [
+   "AbsentCrew"
+  ],
+  "enforced_at_runtime": false,
+  "notes": "Model only. The runtime can block actions but cannot force progress."
+ },
+ {
+  "workflow": "operations",
+  "property": "TypeOK",
+  "kind": "typing",
+  "description": "Every variable stays inside its declared domain.",
+  "tla": "specs/operations/Operations.tla#L202",
+  "model_checks": [
+   "MCOperations_small",
+   "MCOperations_pair"
+  ],
+  "invariants": [],
+  "python": "",
+  "guards": [],
+  "tests": [],
+  "lab": [],
+  "enforced_at_runtime": true,
+  "notes": "At runtime Schema.validate rejects values outside their domain."
+ }
+]

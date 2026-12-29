@@ -1,0 +1,210 @@
+{
+ "workflow": "access",
+ "config": "SelfApproval",
+ "lab": true,
+ "status": "violated",
+ "expected_violation": "SeparationOfDuties",
+ "violated_property": "SeparationOfDuties",
+ "as_expected": true,
+ "checked": [
+  "TypeOK",
+  "GrantRequiresApproval",
+  "RestrictedNeedsSecurity",
+  "SeparationOfDuties",
+  "ApprovalBinding",
+  "ExpiredApprovalNeverUsed",
+  "AtMostOnce",
+  "OnlyAssistantProvisions",
+  "RejectedNeverActive",
+  "ValidTransitions"
+ ],
+ "constants": [
+  "Requests = {\"r1\"}",
+  "Permissions = {\"wiki.read\", \"prod.admin\"}",
+  "Restricted = {\"prod.admin\"}",
+  "Actors <- MCActors",
+  "Role <- MCRole",
+  "ApprovalTTL = 2",
+  "GrantTTL = 1",
+  "MaxAmendments = 1",
+  "IndependentOf <- FaultyIndependentOf"
+ ],
+ "specification": "FairSpec",
+ "deadlock_checked": true,
+ "states_generated": 37,
+ "distinct_states": 33,
+ "states_left": 19,
+ "depth": 4,
+ "duration_seconds": 1.688,
+ "tlc_version": "2026.12.27.014309 (rev: 52a6ba2)",
+ "workers": 1,
+ "trace": [
+  {
+   "action": "Init",
+   "parameters": {},
+   "state": {
+    "amends": {
+     "r1": 0
+    },
+    "perm": {
+     "r1": "none"
+    },
+    "ttl": {
+     "r1": 0
+    },
+    "approval": {
+     "r1": {
+      "perm": "none",
+      "by": "none"
+     }
+    },
+    "status": {
+     "r1": "none"
+    },
+    "grant": {
+     "r1": {
+      "perm": "none",
+      "approval": {
+       "perm": "none",
+       "by": "none"
+      },
+      "ttl": 0,
+      "count": 0,
+      "actor": "none"
+     }
+    },
+    "requester": {
+     "r1": "none"
+    }
+   }
+  },
+  {
+   "action": "Submit",
+   "parameters": {
+    "r": "r1",
+    "a": "max",
+    "p": "wiki.read"
+   },
+   "state": {
+    "amends": {
+     "r1": 0
+    },
+    "perm": {
+     "r1": "wiki.read"
+    },
+    "ttl": {
+     "r1": 0
+    },
+    "approval": {
+     "r1": {
+      "perm": "none",
+      "by": "none"
+     }
+    },
+    "status": {
+     "r1": "submitted"
+    },
+    "grant": {
+     "r1": {
+      "perm": "none",
+      "approval": {
+       "perm": "none",
+       "by": "none"
+      },
+      "ttl": 0,
+      "count": 0,
+      "actor": "none"
+     }
+    },
+    "requester": {
+     "r1": "max"
+    }
+   }
+  },
+  {
+   "action": "Route",
+   "parameters": {
+    "r": "r1"
+   },
+   "state": {
+    "amends": {
+     "r1": 0
+    },
+    "perm": {
+     "r1": "wiki.read"
+    },
+    "ttl": {
+     "r1": 2
+    },
+    "approval": {
+     "r1": {
+      "perm": "none",
+      "by": "none"
+     }
+    },
+    "status": {
+     "r1": "pending"
+    },
+    "grant": {
+     "r1": {
+      "perm": "none",
+      "approval": {
+       "perm": "none",
+       "by": "none"
+      },
+      "ttl": 0,
+      "count": 0,
+      "actor": "none"
+     }
+    },
+    "requester": {
+     "r1": "max"
+    }
+   }
+  },
+  {
+   "action": "Approve",
+   "parameters": {
+    "r": "r1",
+    "a": "max"
+   },
+   "state": {
+    "amends": {
+     "r1": 0
+    },
+    "perm": {
+     "r1": "wiki.read"
+    },
+    "ttl": {
+     "r1": 2
+    },
+    "approval": {
+     "r1": {
+      "perm": "wiki.read",
+      "by": "max"
+     }
+    },
+    "status": {
+     "r1": "approved"
+    },
+    "grant": {
+     "r1": {
+      "perm": "none",
+      "approval": {
+       "perm": "none",
+       "by": "none"
+      },
+      "ttl": 0,
+      "count": 0,
+      "actor": "none"
+     }
+    },
+    "requester": {
+     "r1": "max"
+    }
+   }
+  }
+ ],
+ "loop": null,
+ "message": ""
+}

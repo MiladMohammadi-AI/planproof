@@ -1,0 +1,39 @@
+{
+ "workflow": "operations",
+ "config": "MCOperations_pair",
+ "lab": false,
+ "status": "passed",
+ "expected_violation": null,
+ "violated_property": null,
+ "as_expected": true,
+ "checked": [
+  "TypeOK",
+  "WorkOnlyWhenIsolated",
+  "WorkRequiresAuthorization",
+  "OperateOnlyWhenReady",
+  "IndependentInspection",
+  "AtMostOnce",
+  "RefusedNeverStarts",
+  "ValidTransitions",
+  "EventuallyTerminal",
+  "LockAlwaysReleased"
+ ],
+ "constants": [
+  "WorkOrders = {\"w1\", \"w2\"}",
+  "Crew <- MCCrew",
+  "Role <- MCRole",
+  "AuthTTL = 2"
+ ],
+ "specification": "FairSpec",
+ "deadlock_checked": true,
+ "states_generated": 17815,
+ "distinct_states": 5964,
+ "states_left": 0,
+ "depth": 17,
+ "duration_seconds": 6.257,
+ "tlc_version": "2026.12.27.014309 (rev: 52a6ba2)",
+ "workers": 4,
+ "trace": [],
+ "loop": null,
+ "message": ""
+}

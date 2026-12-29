@@ -1,0 +1,76 @@
+{
+ "seed": 20261229,
+ "max_states": 600,
+ "reports": [
+  {
+   "config": "MCRefund_small",
+   "workflow": "refund",
+   "states_in_graph": 514,
+   "states_compared": 514,
+   "exhaustive": true,
+   "decisions": 20046,
+   "distinct_decisions": 20046,
+   "allowed": 885,
+   "denied": 19161,
+   "time_steps": 132,
+   "mismatches": [],
+   "agreement": 1.0
+  },
+  {
+   "config": "MCRefund_pair",
+   "workflow": "refund",
+   "states_in_graph": 5892,
+   "states_compared": 600,
+   "exhaustive": false,
+   "decisions": 24000,
+   "distinct_decisions": 13820,
+   "allowed": 1308,
+   "denied": 22692,
+   "time_steps": 286,
+   "mismatches": [],
+   "agreement": 1.0
+  },
+  {
+   "config": "MCAccess_small",
+   "workflow": "access",
+   "states_in_graph": 502,
+   "states_compared": 502,
+   "exhaustive": true,
+   "decisions": 21586,
+   "distinct_decisions": 21586,
+   "allowed": 1131,
+   "denied": 20455,
+   "time_steps": 182,
+   "mismatches": [],
+   "agreement": 1.0
+  },
+  {
+   "config": "MCOperations_small",
+   "workflow": "operations",
+   "states_in_graph": 113,
+   "states_compared": 113,
+   "exhaustive": true,
+   "decisions": 6328,
+   "distinct_decisions": 5388,
+   "allowed": 193,
+   "denied": 6135,
+   "time_steps": 30,
+   "mismatches": [],
+   "agreement": 1.0
+  },
+  {
+   "config": "MCOperations_pair",
+   "workflow": "operations",
+   "states_in_graph": 5964,
+   "states_compared": 600,
+   "exhaustive": false,
+   "decisions": 61200,
+   "distinct_decisions": 35316,
+   "allowed": 1380,
+   "denied": 59820,
+   "time_steps": 534,
+   "mismatches": [],
+   "agreement": 1.0
+  }
+ ]
+}

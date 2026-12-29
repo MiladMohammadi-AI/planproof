@@ -1,0 +1,43 @@
+{
+ "workflow": "refund",
+ "config": "MCRefund_pair",
+ "lab": false,
+ "status": "passed",
+ "expected_violation": null,
+ "violated_property": null,
+ "as_expected": true,
+ "checked": [
+  "TypeOK",
+  "ApprovalRequired",
+  "SpendingLimit",
+  "RejectedNeverExecutes",
+  "ExpiredApprovalNeverUsed",
+  "AtMostOnce",
+  "RolesRespected",
+  "ApprovalBinding",
+  "ValidTransitions"
+ ],
+ "constants": [
+  "Requests = {\"r1\", \"r2\"}",
+  "Args <- MCPairArgs",
+  "Actors <- MCPairActors",
+  "Role <- MCPairRole",
+  "RequestLimit = 5",
+  "ApprovalThreshold = 2",
+  "Budget = 4",
+  "ApprovalTTL = 1",
+  "MaxAmendments = 1"
+ ],
+ "specification": "Spec",
+ "deadlock_checked": true,
+ "states_generated": 15541,
+ "distinct_states": 5892,
+ "states_left": 0,
+ "depth": 15,
+ "duration_seconds": 5.866,
+ "tlc_version": "2026.12.27.014309 (rev: 52a6ba2)",
+ "workers": 4,
+ "trace": [],
+ "loop": null,
+ "message": ""
+}

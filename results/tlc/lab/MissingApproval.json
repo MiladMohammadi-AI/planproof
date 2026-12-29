@@ -1,0 +1,265 @@
+{
+ "workflow": "refund",
+ "config": "MissingApproval",
+ "lab": true,
+ "status": "violated",
+ "expected_violation": "ApprovalRequired",
+ "violated_property": "ApprovalRequired",
+ "as_expected": true,
+ "checked": [
+  "TypeOK",
+  "ApprovalRequired",
+  "SpendingLimit",
+  "RejectedNeverExecutes",
+  "ExpiredApprovalNeverUsed",
+  "AtMostOnce",
+  "RolesRespected",
+  "ApprovalBinding",
+  "ValidTransitions"
+ ],
+ "constants": [
+  "Requests = {\"r1\"}",
+  "Args <- MCArgs",
+  "Actors <- MCActors",
+  "Role <- MCRole",
+  "RequestLimit = 5",
+  "ApprovalThreshold = 2",
+  "Budget = 5",
+  "ApprovalTTL = 2",
+  "MaxAmendments = 1",
+  "Authorised <- FaultyAuthorised"
+ ],
+ "specification": "FairSpec",
+ "deadlock_checked": true,
+ "states_generated": 87,
+ "distinct_states": 51,
+ "states_left": 23,
+ "depth": 4,
+ "duration_seconds": 2.163,
+ "tlc_version": "2026.12.27.014309 (rev: 52a6ba2)",
+ "workers": 1,
+ "trace": [
+  {
+   "action": "Init",
+   "parameters": {},
+   "state": {
+    "amends": {
+     "r1": 0
+    },
+    "exec": {
+     "r1": {
+      "args": {
+       "amount": 0,
+       "payee": "none"
+      },
+      "approval": {
+       "args": {
+        "amount": 0,
+        "payee": "none"
+       },
+       "by": "none"
+      },
+      "ttl": 0,
+      "count": 0,
+      "actor": "none"
+     }
+    },
+    "args": {
+     "r1": {
+      "amount": 0,
+      "payee": "none"
+     }
+    },
+    "ttl": {
+     "r1": 0
+    },
+    "approval": {
+     "r1": {
+      "args": {
+       "amount": 0,
+       "payee": "none"
+      },
+      "by": "none"
+     }
+    },
+    "spent": 0,
+    "status": {
+     "r1": "none"
+    },
+    "requester": {
+     "r1": "none"
+    }
+   }
+  },
+  {
+   "action": "Create",
+   "parameters": {
+    "r": "r1",
+    "a": "agent",
+    "x": {
+     "amount": 3,
+     "payee": "carol"
+    }
+   },
+   "state": {
+    "amends": {
+     "r1": 0
+    },
+    "exec": {
+     "r1": {
+      "args": {
+       "amount": 0,
+       "payee": "none"
+      },
+      "approval": {
+       "args": {
+        "amount": 0,
+        "payee": "none"
+       },
+       "by": "none"
+      },
+      "ttl": 0,
+      "count": 0,
+      "actor": "none"
+     }
+    },
+    "args": {
+     "r1": {
+      "amount": 3,
+      "payee": "carol"
+     }
+    },
+    "ttl": {
+     "r1": 0
+    },
+    "approval": {
+     "r1": {
+      "args": {
+       "amount": 0,
+       "payee": "none"
+      },
+      "by": "none"
+     }
+    },
+    "spent": 0,
+    "status": {
+     "r1": "created"
+    },
+    "requester": {
+     "r1": "agent"
+    }
+   }
+  },
+  {
+   "action": "Validate",
+   "parameters": {
+    "r": "r1"
+   },
+   "state": {
+    "amends": {
+     "r1": 0
+    },
+    "exec": {
+     "r1": {
+      "args": {
+       "amount": 0,
+       "payee": "none"
+      },
+      "approval": {
+       "args": {
+        "amount": 0,
+        "payee": "none"
+       },
+       "by": "none"
+      },
+      "ttl": 0,
+      "count": 0,
+      "actor": "none"
+     }
+    },
+    "args": {
+     "r1": {
+      "amount": 3,
+      "payee": "carol"
+     }
+    },
+    "ttl": {
+     "r1": 0
+    },
+    "approval": {
+     "r1": {
+      "args": {
+       "amount": 0,
+       "payee": "none"
+      },
+      "by": "none"
+     }
+    },
+    "spent": 0,
+    "status": {
+     "r1": "validated"
+    },
+    "requester": {
+     "r1": "agent"
+    }
+   }
+  },
+  {
+   "action": "BeginExecute",
+   "parameters": {
+    "r": "r1",
+    "a": "agent"
+   },
+   "state": {
+    "amends": {
+     "r1": 0
+    },
+    "exec": {
+     "r1": {
+      "args": {
+       "amount": 3,
+       "payee": "carol"
+      },
+      "approval": {
+       "args": {
+        "amount": 0,
+        "payee": "none"
+       },
+       "by": "none"
+      },
+      "ttl": 0,
+      "count": 1,
+      "actor": "agent"
+     }
+    },
+    "args": {
+     "r1": {
+      "amount": 3,
+      "payee": "carol"
+     }
+    },
+    "ttl": {
+     "r1": 0
+    },
+    "approval": {
+     "r1": {
+      "args": {
+       "amount": 0,
+       "payee": "none"
+      },
+      "by": "none"
+     }
+    },
+    "spent": 3,
+    "status": {
+     "r1": "executing"
+    },
+    "requester": {
+     "r1": "agent"
+    }
+   }
+  }
+ ],
+ "loop": null,
+ "message": ""
+}

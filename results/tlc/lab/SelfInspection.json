@@ -1,0 +1,295 @@
+{
+ "workflow": "operations",
+ "config": "SelfInspection",
+ "lab": true,
+ "status": "violated",
+ "expected_violation": "IndependentInspection",
+ "violated_property": "IndependentInspection",
+ "as_expected": true,
+ "checked": [
+  "TypeOK",
+  "WorkOnlyWhenIsolated",
+  "WorkRequiresAuthorization",
+  "OperateOnlyWhenReady",
+  "IndependentInspection",
+  "AtMostOnce",
+  "RefusedNeverStarts",
+  "ValidTransitions"
+ ],
+ "constants": [
+  "WorkOrders = {\"w1\"}",
+  "Crew <- MCCrew",
+  "Role <- MCRole",
+  "AuthTTL = 2",
+  "MayInspect <- FaultyMayInspect"
+ ],
+ "specification": "FairSpec",
+ "deadlock_checked": true,
+ "states_generated": 176,
+ "distinct_states": 88,
+ "states_left": 17,
+ "depth": 7,
+ "duration_seconds": 1.986,
+ "tlc_version": "2026.12.27.014309 (rev: 52a6ba2)",
+ "workers": 1,
+ "trace": [
+  {
+   "action": "Init",
+   "parameters": {},
+   "state": {
+    "ready": true,
+    "start": {
+     "w1": {
+      "auth": "none",
+      "ttl": 0,
+      "energized": false,
+      "lock": "none",
+      "count": 0
+     }
+    },
+    "auth": {
+     "w1": "none"
+    },
+    "lock": "none",
+    "tech": {
+     "w1": "none"
+    },
+    "ttl": {
+     "w1": 0
+    },
+    "energized": true,
+    "inspector": {
+     "w1": "none"
+    },
+    "operating": false,
+    "status": {
+     "w1": "none"
+    }
+   }
+  },
+  {
+   "action": "RequestWork",
+   "parameters": {
+    "w": "w1",
+    "a": "ines"
+   },
+   "state": {
+    "ready": true,
+    "start": {
+     "w1": {
+      "auth": "none",
+      "ttl": 0,
+      "energized": false,
+      "lock": "none",
+      "count": 0
+     }
+    },
+    "auth": {
+     "w1": "none"
+    },
+    "lock": "none",
+    "tech": {
+     "w1": "ines"
+    },
+    "ttl": {
+     "w1": 2
+    },
+    "energized": true,
+    "inspector": {
+     "w1": "none"
+    },
+    "operating": false,
+    "status": {
+     "w1": "requested"
+    }
+   }
+  },
+  {
+   "action": "Authorize",
+   "parameters": {
+    "w": "w1",
+    "a": "sue"
+   },
+   "state": {
+    "ready": true,
+    "start": {
+     "w1": {
+      "auth": "none",
+      "ttl": 0,
+      "energized": false,
+      "lock": "none",
+      "count": 0
+     }
+    },
+    "auth": {
+     "w1": "sue"
+    },
+    "lock": "none",
+    "tech": {
+     "w1": "ines"
+    },
+    "ttl": {
+     "w1": 2
+    },
+    "energized": true,
+    "inspector": {
+     "w1": "none"
+    },
+    "operating": false,
+    "status": {
+     "w1": "authorized"
+    }
+   }
+  },
+  {
+   "action": "Isolate",
+   "parameters": {
+    "w": "w1",
+    "a": "ines"
+   },
+   "state": {
+    "ready": true,
+    "start": {
+     "w1": {
+      "auth": "none",
+      "ttl": 0,
+      "energized": false,
+      "lock": "none",
+      "count": 0
+     }
+    },
+    "auth": {
+     "w1": "sue"
+    },
+    "lock": "w1",
+    "tech": {
+     "w1": "ines"
+    },
+    "ttl": {
+     "w1": 2
+    },
+    "energized": false,
+    "inspector": {
+     "w1": "none"
+    },
+    "operating": false,
+    "status": {
+     "w1": "isolated"
+    }
+   }
+  },
+  {
+   "action": "StartWork",
+   "parameters": {
+    "w": "w1",
+    "a": "ines"
+   },
+   "state": {
+    "ready": false,
+    "start": {
+     "w1": {
+      "auth": "sue",
+      "ttl": 2,
+      "energized": false,
+      "lock": "w1",
+      "count": 1
+     }
+    },
+    "auth": {
+     "w1": "sue"
+    },
+    "lock": "w1",
+    "tech": {
+     "w1": "ines"
+    },
+    "ttl": {
+     "w1": 0
+    },
+    "energized": false,
+    "inspector": {
+     "w1": "none"
+    },
+    "operating": false,
+    "status": {
+     "w1": "in_progress"
+    }
+   }
+  },
+  {
+   "action": "FinishWork",
+   "parameters": {
+    "w": "w1",
+    "a": "ines"
+   },
+   "state": {
+    "ready": false,
+    "start": {
+     "w1": {
+      "auth": "sue",
+      "ttl": 2,
+      "energized": false,
+      "lock": "w1",
+      "count": 1
+     }
+    },
+    "auth": {
+     "w1": "sue"
+    },
+    "lock": "w1",
+    "tech": {
+     "w1": "ines"
+    },
+    "ttl": {
+     "w1": 0
+    },
+    "energized": false,
+    "inspector": {
+     "w1": "none"
+    },
+    "operating": false,
+    "status": {
+     "w1": "work_done"
+    }
+   }
+  },
+  {
+   "action": "Inspect",
+   "parameters": {
+    "w": "w1",
+    "a": "ines"
+   },
+   "state": {
+    "ready": false,
+    "start": {
+     "w1": {
+      "auth": "sue",
+      "ttl": 2,
+      "energized": false,
+      "lock": "w1",
+      "count": 1
+     }
+    },
+    "auth": {
+     "w1": "sue"
+    },
+    "lock": "w1",
+    "tech": {
+     "w1": "ines"
+    },
+    "ttl": {
+     "w1": 0
+    },
+    "energized": false,
+    "inspector": {
+     "w1": "ines"
+    },
+    "operating": false,
+    "status": {
+     "w1": "inspected"
+    }
+   }
+  }
+ ],
+ "loop": null,
+ "message": ""
+}

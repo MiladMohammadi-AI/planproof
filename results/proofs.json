@@ -1,0 +1,1789 @@
+{
+ "obligations": [
+  {
+   "workflow": "refund",
+   "name": "init",
+   "result": "proved",
+   "duration_ms": 2.93,
+   "counterexample": null
+  },
+  {
+   "workflow": "refund",
+   "name": "enabled(create)",
+   "result": "proved",
+   "duration_ms": 6.15,
+   "counterexample": null
+  },
+  {
+   "workflow": "refund",
+   "name": "step(create)",
+   "result": "proved",
+   "duration_ms": 2.98,
+   "counterexample": null
+  },
+  {
+   "workflow": "refund",
+   "name": "edges(create)",
+   "result": "proved",
+   "duration_ms": 0.52,
+   "counterexample": null
+  },
+  {
+   "workflow": "refund",
+   "name": "interference(create)",
+   "result": "proved",
+   "duration_ms": 1.47,
+   "counterexample": null
+  },
+  {
+   "workflow": "refund",
+   "name": "enabled(validate)",
+   "result": "proved",
+   "duration_ms": 3.89,
+   "counterexample": null
+  },
+  {
+   "workflow": "refund",
+   "name": "step(validate)",
+   "result": "proved",
+   "duration_ms": 2.62,
+   "counterexample": null
+  },
+  {
+   "workflow": "refund",
+   "name": "edges(validate)",
+   "result": "proved",
+   "duration_ms": 0.67,
+   "counterexample": null
+  },
+  {
+   "workflow": "refund",
+   "name": "interference(validate)",
+   "result": "proved",
+   "duration_ms": 1.55,
+   "counterexample": null
+  },
+  {
+   "workflow": "refund",
+   "name": "enabled(decline)",
+   "result": "proved",
+   "duration_ms": 5.08,
+   "counterexample": null
+  },
+  {
+   "workflow": "refund",
+   "name": "step(decline)",
+   "result": "proved",
+   "duration_ms": 4.98,
+   "counterexample": null
+  },
+  {
+   "workflow": "refund",
+   "name": "edges(decline)",
+   "result": "proved",
+   "duration_ms": 0.58,
+   "counterexample": null
+  },
+  {
+   "workflow": "refund",
+   "name": "interference(decline)",
+   "result": "proved",
+   "duration_ms": 1.62,
+   "counterexample": null
+  },
+  {
+   "workflow": "refund",
+   "name": "enabled(request_approval)",
+   "result": "proved",
+   "duration_ms": 4.47,
+   "counterexample": null
+  },
+  {
+   "workflow": "refund",
+   "name": "step(request_approval)",
+   "result": "proved",
+   "duration_ms": 3.54,
+   "counterexample": null
+  },
+  {
+   "workflow": "refund",
+   "name": "edges(request_approval)",
+   "result": "proved",
+   "duration_ms": 0.73,
+   "counterexample": null
+  },
+  {
+   "workflow": "refund",
+   "name": "interference(request_approval)",
+   "result": "proved",
+   "duration_ms": 1.83,
+   "counterexample": null
+  },
+  {
+   "workflow": "refund",
+   "name": "enabled(approve)",
+   "result": "proved",
+   "duration_ms": 5.18,
+   "counterexample": null
+  },
+  {
+   "workflow": "refund",
+   "name": "step(approve)",
+   "result": "proved",
+   "duration_ms": 2.98,
+   "counterexample": null
+  },
+  {
+   "workflow": "refund",
+   "name": "edges(approve)",
+   "result": "proved",
+   "duration_ms": 0.68,
+   "counterexample": null
+  },
+  {
+   "workflow": "refund",
+   "name": "interference(approve)",
+   "result": "proved",
+   "duration_ms": 1.72,
+   "counterexample": null
+  },
+  {
+   "workflow": "refund",
+   "name": "enabled(reject)",
+   "result": "proved",
+   "duration_ms": 4.49,
+   "counterexample": null
+  },
+  {
+   "workflow": "refund",
+   "name": "step(reject)",
+   "result": "proved",
+   "duration_ms": 4.72,
+   "counterexample": null
+  },
+  {
+   "workflow": "refund",
+   "name": "edges(reject)",
+   "result": "proved",
+   "duration_ms": 0.7,
+   "counterexample": null
+  },
+  {
+   "workflow": "refund",
+   "name": "interference(reject)",
+   "result": "proved",
+   "duration_ms": 1.44,
+   "counterexample": null
+  },
+  {
+   "workflow": "refund",
+   "name": "enabled(expire)",
+   "result": "proved",
+   "duration_ms": 4.15,
+   "counterexample": null
+  },
+  {
+   "workflow": "refund",
+   "name": "step(expire)",
+   "result": "proved",
+   "duration_ms": 5.5,
+   "counterexample": null
+  },
+  {
+   "workflow": "refund",
+   "name": "edges(expire)",
+   "result": "proved",
+   "duration_ms": 0.76,
+   "counterexample": null
+  },
+  {
+   "workflow": "refund",
+   "name": "interference(expire)",
+   "result": "proved",
+   "duration_ms": 2.86,
+   "counterexample": null
+  },
+  {
+   "workflow": "refund",
+   "name": "enabled(amend)",
+   "result": "proved",
+   "duration_ms": 4.8,
+   "counterexample": null
+  },
+  {
+   "workflow": "refund",
+   "name": "step(amend)",
+   "result": "proved",
+   "duration_ms": 4.4,
+   "counterexample": null
+  },
+  {
+   "workflow": "refund",
+   "name": "edges(amend)",
+   "result": "proved",
+   "duration_ms": 5.14,
+   "counterexample": null
+  },
+  {
+   "workflow": "refund",
+   "name": "interference(amend)",
+   "result": "proved",
+   "duration_ms": 2.05,
+   "counterexample": null
+  },
+  {
+   "workflow": "refund",
+   "name": "enabled(begin_execute)",
+   "result": "proved",
+   "duration_ms": 6.03,
+   "counterexample": null
+  },
+  {
+   "workflow": "refund",
+   "name": "step(begin_execute)",
+   "result": "proved",
+   "duration_ms": 4.54,
+   "counterexample": null
+  },
+  {
+   "workflow": "refund",
+   "name": "edges(begin_execute)",
+   "result": "proved",
+   "duration_ms": 0.63,
+   "counterexample": null
+  },
+  {
+   "workflow": "refund",
+   "name": "interference(begin_execute)",
+   "result": "proved",
+   "duration_ms": 2.26,
+   "counterexample": null
+  },
+  {
+   "workflow": "refund",
+   "name": "enabled(complete)",
+   "result": "proved",
+   "duration_ms": 4.7,
+   "counterexample": null
+  },
+  {
+   "workflow": "refund",
+   "name": "step(complete)",
+   "result": "proved",
+   "duration_ms": 4.44,
+   "counterexample": null
+  },
+  {
+   "workflow": "refund",
+   "name": "edges(complete)",
+   "result": "proved",
+   "duration_ms": 0.7,
+   "counterexample": null
+  },
+  {
+   "workflow": "refund",
+   "name": "interference(complete)",
+   "result": "proved",
+   "duration_ms": 1.64,
+   "counterexample": null
+  },
+  {
+   "workflow": "refund",
+   "name": "enabled(fail)",
+   "result": "proved",
+   "duration_ms": 4.74,
+   "counterexample": null
+  },
+  {
+   "workflow": "refund",
+   "name": "step(fail)",
+   "result": "proved",
+   "duration_ms": 6.15,
+   "counterexample": null
+  },
+  {
+   "workflow": "refund",
+   "name": "edges(fail)",
+   "result": "proved",
+   "duration_ms": 6.8,
+   "counterexample": null
+  },
+  {
+   "workflow": "refund",
+   "name": "interference(fail)",
+   "result": "proved",
+   "duration_ms": 4.08,
+   "counterexample": null
+  },
+  {
+   "workflow": "refund",
+   "name": "time",
+   "result": "proved",
+   "duration_ms": 2.12,
+   "counterexample": null
+  },
+  {
+   "workflow": "access",
+   "name": "init",
+   "result": "proved",
+   "duration_ms": 0.31,
+   "counterexample": null
+  },
+  {
+   "workflow": "access",
+   "name": "enabled(submit)",
+   "result": "proved",
+   "duration_ms": 2.08,
+   "counterexample": null
+  },
+  {
+   "workflow": "access",
+   "name": "step(submit)",
+   "result": "proved",
+   "duration_ms": 0.63,
+   "counterexample": null
+  },
+  {
+   "workflow": "access",
+   "name": "edges(submit)",
+   "result": "proved",
+   "duration_ms": 0.31,
+   "counterexample": null
+  },
+  {
+   "workflow": "access",
+   "name": "enabled(route)",
+   "result": "proved",
+   "duration_ms": 1.91,
+   "counterexample": null
+  },
+  {
+   "workflow": "access",
+   "name": "step(route)",
+   "result": "proved",
+   "duration_ms": 0.63,
+   "counterexample": null
+  },
+  {
+   "workflow": "access",
+   "name": "edges(route)",
+   "result": "proved",
+   "duration_ms": 0.31,
+   "counterexample": null
+  },
+  {
+   "workflow": "access",
+   "name": "enabled(approve)",
+   "result": "proved",
+   "duration_ms": 2.15,
+   "counterexample": null
+  },
+  {
+   "workflow": "access",
+   "name": "step(approve)",
+   "result": "proved",
+   "duration_ms": 1.67,
+   "counterexample": null
+  },
+  {
+   "workflow": "access",
+   "name": "edges(approve)",
+   "result": "proved",
+   "duration_ms": 0.51,
+   "counterexample": null
+  },
+  {
+   "workflow": "access",
+   "name": "enabled(reject)",
+   "result": "proved",
+   "duration_ms": 1.9,
+   "counterexample": null
+  },
+  {
+   "workflow": "access",
+   "name": "step(reject)",
+   "result": "proved",
+   "duration_ms": 2.55,
+   "counterexample": null
+  },
+  {
+   "workflow": "access",
+   "name": "edges(reject)",
+   "result": "proved",
+   "duration_ms": 0.39,
+   "counterexample": null
+  },
+  {
+   "workflow": "access",
+   "name": "enabled(expire)",
+   "result": "proved",
+   "duration_ms": 2.51,
+   "counterexample": null
+  },
+  {
+   "workflow": "access",
+   "name": "step(expire)",
+   "result": "proved",
+   "duration_ms": 1.77,
+   "counterexample": null
+  },
+  {
+   "workflow": "access",
+   "name": "edges(expire)",
+   "result": "proved",
+   "duration_ms": 0.32,
+   "counterexample": null
+  },
+  {
+   "workflow": "access",
+   "name": "enabled(amend)",
+   "result": "proved",
+   "duration_ms": 2.04,
+   "counterexample": null
+  },
+  {
+   "workflow": "access",
+   "name": "step(amend)",
+   "result": "proved",
+   "duration_ms": 1.9,
+   "counterexample": null
+  },
+  {
+   "workflow": "access",
+   "name": "edges(amend)",
+   "result": "proved",
+   "duration_ms": 0.15,
+   "counterexample": null
+  },
+  {
+   "workflow": "access",
+   "name": "enabled(provision)",
+   "result": "proved",
+   "duration_ms": 2.71,
+   "counterexample": null
+  },
+  {
+   "workflow": "access",
+   "name": "step(provision)",
+   "result": "proved",
+   "duration_ms": 1.3,
+   "counterexample": null
+  },
+  {
+   "workflow": "access",
+   "name": "edges(provision)",
+   "result": "proved",
+   "duration_ms": 0.28,
+   "counterexample": null
+  },
+  {
+   "workflow": "access",
+   "name": "enabled(lapse)",
+   "result": "proved",
+   "duration_ms": 2.2,
+   "counterexample": null
+  },
+  {
+   "workflow": "access",
+   "name": "step(lapse)",
+   "result": "proved",
+   "duration_ms": 1.74,
+   "counterexample": null
+  },
+  {
+   "workflow": "access",
+   "name": "edges(lapse)",
+   "result": "proved",
+   "duration_ms": 0.38,
+   "counterexample": null
+  },
+  {
+   "workflow": "access",
+   "name": "enabled(revoke)",
+   "result": "proved",
+   "duration_ms": 1.82,
+   "counterexample": null
+  },
+  {
+   "workflow": "access",
+   "name": "step(revoke)",
+   "result": "proved",
+   "duration_ms": 1.72,
+   "counterexample": null
+  },
+  {
+   "workflow": "access",
+   "name": "edges(revoke)",
+   "result": "proved",
+   "duration_ms": 0.32,
+   "counterexample": null
+  },
+  {
+   "workflow": "access",
+   "name": "time",
+   "result": "proved",
+   "duration_ms": 0.31,
+   "counterexample": null
+  },
+  {
+   "workflow": "operations",
+   "name": "init",
+   "result": "proved",
+   "duration_ms": 0.32,
+   "counterexample": null
+  },
+  {
+   "workflow": "operations",
+   "name": "enabled(request_work)",
+   "result": "proved",
+   "duration_ms": 2.22,
+   "counterexample": null
+  },
+  {
+   "workflow": "operations",
+   "name": "step(request_work)",
+   "result": "proved",
+   "duration_ms": 0.76,
+   "counterexample": null
+  },
+  {
+   "workflow": "operations",
+   "name": "edges(request_work)",
+   "result": "proved",
+   "duration_ms": 0.4,
+   "counterexample": null
+  },
+  {
+   "workflow": "operations",
+   "name": "interference(request_work)",
+   "result": "proved",
+   "duration_ms": 2.17,
+   "counterexample": null
+  },
+  {
+   "workflow": "operations",
+   "name": "enabled(authorize)",
+   "result": "proved",
+   "duration_ms": 2.26,
+   "counterexample": null
+  },
+  {
+   "workflow": "operations",
+   "name": "step(authorize)",
+   "result": "proved",
+   "duration_ms": 1.33,
+   "counterexample": null
+  },
+  {
+   "workflow": "operations",
+   "name": "edges(authorize)",
+   "result": "proved",
+   "duration_ms": 0.4,
+   "counterexample": null
+  },
+  {
+   "workflow": "operations",
+   "name": "interference(authorize)",
+   "result": "proved",
+   "duration_ms": 3.08,
+   "counterexample": null
+  },
+  {
+   "workflow": "operations",
+   "name": "enabled(refuse)",
+   "result": "proved",
+   "duration_ms": 1.87,
+   "counterexample": null
+  },
+  {
+   "workflow": "operations",
+   "name": "step(refuse)",
+   "result": "proved",
+   "duration_ms": 2.53,
+   "counterexample": null
+  },
+  {
+   "workflow": "operations",
+   "name": "edges(refuse)",
+   "result": "proved",
+   "duration_ms": 0.68,
+   "counterexample": null
+  },
+  {
+   "workflow": "operations",
+   "name": "interference(refuse)",
+   "result": "proved",
+   "duration_ms": 2.91,
+   "counterexample": null
+  },
+  {
+   "workflow": "operations",
+   "name": "enabled(expire)",
+   "result": "proved",
+   "duration_ms": 3.72,
+   "counterexample": null
+  },
+  {
+   "workflow": "operations",
+   "name": "step(expire)",
+   "result": "proved",
+   "duration_ms": 3.94,
+   "counterexample": null
+  },
+  {
+   "workflow": "operations",
+   "name": "edges(expire)",
+   "result": "proved",
+   "duration_ms": 0.71,
+   "counterexample": null
+  },
+  {
+   "workflow": "operations",
+   "name": "interference(expire)",
+   "result": "proved",
+   "duration_ms": 2.68,
+   "counterexample": null
+  },
+  {
+   "workflow": "operations",
+   "name": "enabled(isolate)",
+   "result": "proved",
+   "duration_ms": 2.17,
+   "counterexample": null
+  },
+  {
+   "workflow": "operations",
+   "name": "step(isolate)",
+   "result": "proved",
+   "duration_ms": 1.03,
+   "counterexample": null
+  },
+  {
+   "workflow": "operations",
+   "name": "edges(isolate)",
+   "result": "proved",
+   "duration_ms": 0.61,
+   "counterexample": null
+  },
+  {
+   "workflow": "operations",
+   "name": "interference(isolate)",
+   "result": "proved",
+   "duration_ms": 2.22,
+   "counterexample": null
+  },
+  {
+   "workflow": "operations",
+   "name": "enabled(start_work)",
+   "result": "proved",
+   "duration_ms": 1.94,
+   "counterexample": null
+  },
+  {
+   "workflow": "operations",
+   "name": "step(start_work)",
+   "result": "proved",
+   "duration_ms": 1.33,
+   "counterexample": null
+  },
+  {
+   "workflow": "operations",
+   "name": "edges(start_work)",
+   "result": "proved",
+   "duration_ms": 0.37,
+   "counterexample": null
+  },
+  {
+   "workflow": "operations",
+   "name": "interference(start_work)",
+   "result": "proved",
+   "duration_ms": 2.06,
+   "counterexample": null
+  },
+  {
+   "workflow": "operations",
+   "name": "enabled(abort)",
+   "result": "proved",
+   "duration_ms": 2.0,
+   "counterexample": null
+  },
+  {
+   "workflow": "operations",
+   "name": "step(abort)",
+   "result": "proved",
+   "duration_ms": 0.72,
+   "counterexample": null
+  },
+  {
+   "workflow": "operations",
+   "name": "edges(abort)",
+   "result": "proved",
+   "duration_ms": 0.77,
+   "counterexample": null
+  },
+  {
+   "workflow": "operations",
+   "name": "interference(abort)",
+   "result": "proved",
+   "duration_ms": 4.15,
+   "counterexample": null
+  },
+  {
+   "workflow": "operations",
+   "name": "enabled(finish_work)",
+   "result": "proved",
+   "duration_ms": 3.36,
+   "counterexample": null
+  },
+  {
+   "workflow": "operations",
+   "name": "step(finish_work)",
+   "result": "proved",
+   "duration_ms": 1.88,
+   "counterexample": null
+  },
+  {
+   "workflow": "operations",
+   "name": "edges(finish_work)",
+   "result": "proved",
+   "duration_ms": 0.4,
+   "counterexample": null
+  },
+  {
+   "workflow": "operations",
+   "name": "interference(finish_work)",
+   "result": "proved",
+   "duration_ms": 3.39,
+   "counterexample": null
+  },
+  {
+   "workflow": "operations",
+   "name": "enabled(inspect)",
+   "result": "proved",
+   "duration_ms": 2.05,
+   "counterexample": null
+  },
+  {
+   "workflow": "operations",
+   "name": "step(inspect)",
+   "result": "proved",
+   "duration_ms": 1.39,
+   "counterexample": null
+  },
+  {
+   "workflow": "operations",
+   "name": "edges(inspect)",
+   "result": "proved",
+   "duration_ms": 0.4,
+   "counterexample": null
+  },
+  {
+   "workflow": "operations",
+   "name": "interference(inspect)",
+   "result": "proved",
+   "duration_ms": 2.35,
+   "counterexample": null
+  },
+  {
+   "workflow": "operations",
+   "name": "enabled(return_to_service)",
+   "result": "proved",
+   "duration_ms": 2.19,
+   "counterexample": null
+  },
+  {
+   "workflow": "operations",
+   "name": "step(return_to_service)",
+   "result": "proved",
+   "duration_ms": 1.87,
+   "counterexample": null
+  },
+  {
+   "workflow": "operations",
+   "name": "edges(return_to_service)",
+   "result": "proved",
+   "duration_ms": 0.59,
+   "counterexample": null
+  },
+  {
+   "workflow": "operations",
+   "name": "interference(return_to_service)",
+   "result": "proved",
+   "duration_ms": 2.66,
+   "counterexample": null
+  },
+  {
+   "workflow": "operations",
+   "name": "enabled(start_operation)",
+   "result": "proved",
+   "duration_ms": 1.35,
+   "counterexample": null
+  },
+  {
+   "workflow": "operations",
+   "name": "step(start_operation)",
+   "result": "proved",
+   "duration_ms": 0.4,
+   "counterexample": null
+  },
+  {
+   "workflow": "operations",
+   "name": "interference(start_operation)",
+   "result": "proved",
+   "duration_ms": 0.73,
+   "counterexample": null
+  },
+  {
+   "workflow": "operations",
+   "name": "enabled(stop_operation)",
+   "result": "proved",
+   "duration_ms": 2.37,
+   "counterexample": null
+  },
+  {
+   "workflow": "operations",
+   "name": "step(stop_operation)",
+   "result": "proved",
+   "duration_ms": 0.19,
+   "counterexample": null
+  },
+  {
+   "workflow": "operations",
+   "name": "interference(stop_operation)",
+   "result": "proved",
+   "duration_ms": 0.49,
+   "counterexample": null
+  },
+  {
+   "workflow": "operations",
+   "name": "time",
+   "result": "proved",
+   "duration_ms": 0.57,
+   "counterexample": null
+  }
+ ],
+ "ablations": [
+  {
+   "workflow": "refund",
+   "action": "create",
+   "guard": "not_system",
+   "broken": []
+  },
+  {
+   "workflow": "refund",
+   "action": "create",
+   "guard": "status",
+   "broken": [
+    "edges",
+    "lemma_executed_iff_past_execution",
+    "roles_respected"
+   ]
+  },
+  {
+   "workflow": "refund",
+   "action": "create",
+   "guard": "may_create",
+   "broken": []
+  },
+  {
+   "workflow": "refund",
+   "action": "create",
+   "guard": "amount_not_negative",
+   "broken": []
+  },
+  {
+   "workflow": "refund",
+   "action": "validate",
+   "guard": "system_only",
+   "broken": []
+  },
+  {
+   "workflow": "refund",
+   "action": "validate",
+   "guard": "status",
+   "broken": [
+    "edges",
+    "lemma_executed_iff_past_execution"
+   ]
+  },
+  {
+   "workflow": "refund",
+   "action": "validate",
+   "guard": "within_request_limit",
+   "broken": []
+  },
+  {
+   "workflow": "refund",
+   "action": "validate",
+   "guard": "within_budget",
+   "broken": []
+  },
+  {
+   "workflow": "refund",
+   "action": "decline",
+   "guard": "system_only",
+   "broken": []
+  },
+  {
+   "workflow": "refund",
+   "action": "decline",
+   "guard": "status",
+   "broken": [
+    "edges",
+    "lemma_executed_iff_past_execution",
+    "rejected_never_executes"
+   ]
+  },
+  {
+   "workflow": "refund",
+   "action": "decline",
+   "guard": "cannot_be_paid",
+   "broken": []
+  },
+  {
+   "workflow": "refund",
+   "action": "request_approval",
+   "guard": "system_only",
+   "broken": []
+  },
+  {
+   "workflow": "refund",
+   "action": "request_approval",
+   "guard": "status",
+   "broken": [
+    "edges",
+    "lemma_executed_iff_past_execution"
+   ]
+  },
+  {
+   "workflow": "refund",
+   "action": "request_approval",
+   "guard": "is_sensitive",
+   "broken": []
+  },
+  {
+   "workflow": "refund",
+   "action": "approve",
+   "guard": "not_system",
+   "broken": []
+  },
+  {
+   "workflow": "refund",
+   "action": "approve",
+   "guard": "status",
+   "broken": [
+    "edges",
+    "lemma_executed_iff_past_execution"
+   ]
+  },
+  {
+   "workflow": "refund",
+   "action": "approve",
+   "guard": "window_open",
+   "broken": []
+  },
+  {
+   "workflow": "refund",
+   "action": "approve",
+   "guard": "reviewer_role",
+   "broken": [
+    "roles_respected"
+   ]
+  },
+  {
+   "workflow": "refund",
+   "action": "approve",
+   "guard": "independent_reviewer",
+   "broken": [
+    "roles_respected"
+   ]
+  },
+  {
+   "workflow": "refund",
+   "action": "reject",
+   "guard": "not_system",
+   "broken": []
+  },
+  {
+   "workflow": "refund",
+   "action": "reject",
+   "guard": "status",
+   "broken": [
+    "edges",
+    "lemma_executed_iff_past_execution",
+    "rejected_never_executes"
+   ]
+  },
+  {
+   "workflow": "refund",
+   "action": "reject",
+   "guard": "reviewer_role",
+   "broken": []
+  },
+  {
+   "workflow": "refund",
+   "action": "expire",
+   "guard": "system_only",
+   "broken": []
+  },
+  {
+   "workflow": "refund",
+   "action": "expire",
+   "guard": "status",
+   "broken": [
+    "edges",
+    "lemma_executed_iff_past_execution",
+    "rejected_never_executes"
+   ]
+  },
+  {
+   "workflow": "refund",
+   "action": "expire",
+   "guard": "lapsed",
+   "broken": []
+  },
+  {
+   "workflow": "refund",
+   "action": "amend",
+   "guard": "not_system",
+   "broken": []
+  },
+  {
+   "workflow": "refund",
+   "action": "amend",
+   "guard": "status",
+   "broken": []
+  },
+  {
+   "workflow": "refund",
+   "action": "amend",
+   "guard": "own_request",
+   "broken": []
+  },
+  {
+   "workflow": "refund",
+   "action": "amend",
+   "guard": "amendments_left",
+   "broken": []
+  },
+  {
+   "workflow": "refund",
+   "action": "amend",
+   "guard": "arguments_change",
+   "broken": []
+  },
+  {
+   "workflow": "refund",
+   "action": "amend",
+   "guard": "amount_not_negative",
+   "broken": []
+  },
+  {
+   "workflow": "refund",
+   "action": "begin_execute",
+   "guard": "not_system",
+   "broken": []
+  },
+  {
+   "workflow": "refund",
+   "action": "begin_execute",
+   "guard": "status",
+   "broken": [
+    "edges"
+   ]
+  },
+  {
+   "workflow": "refund",
+   "action": "begin_execute",
+   "guard": "agent_role",
+   "broken": [
+    "roles_respected"
+   ]
+  },
+  {
+   "workflow": "refund",
+   "action": "begin_execute",
+   "guard": "approval_present",
+   "broken": [
+    "approval_binding",
+    "approval_required",
+    "expired_approval_never_used"
+   ]
+  },
+  {
+   "workflow": "refund",
+   "action": "begin_execute",
+   "guard": "approval_fresh",
+   "broken": [
+    "expired_approval_never_used"
+   ]
+  },
+  {
+   "workflow": "refund",
+   "action": "begin_execute",
+   "guard": "approval_matches",
+   "broken": [
+    "approval_binding"
+   ]
+  },
+  {
+   "workflow": "refund",
+   "action": "begin_execute",
+   "guard": "not_yet_executed",
+   "broken": []
+  },
+  {
+   "workflow": "refund",
+   "action": "begin_execute",
+   "guard": "within_request_limit",
+   "broken": [
+    "request_limit_respected"
+   ]
+  },
+  {
+   "workflow": "refund",
+   "action": "begin_execute",
+   "guard": "within_budget",
+   "broken": [
+    "budget_respected"
+   ]
+  },
+  {
+   "workflow": "refund",
+   "action": "complete",
+   "guard": "system_only",
+   "broken": []
+  },
+  {
+   "workflow": "refund",
+   "action": "complete",
+   "guard": "status",
+   "broken": [
+    "edges",
+    "lemma_executed_iff_past_execution"
+   ]
+  },
+  {
+   "workflow": "refund",
+   "action": "fail",
+   "guard": "system_only",
+   "broken": []
+  },
+  {
+   "workflow": "refund",
+   "action": "fail",
+   "guard": "status",
+   "broken": [
+    "edges",
+    "lemma_executed_iff_past_execution"
+   ]
+  },
+  {
+   "workflow": "access",
+   "action": "submit",
+   "guard": "not_system",
+   "broken": []
+  },
+  {
+   "workflow": "access",
+   "action": "submit",
+   "guard": "status",
+   "broken": [
+    "edges",
+    "lemma_granted_iff_past_provisioning",
+    "separation_of_duties"
+   ]
+  },
+  {
+   "workflow": "access",
+   "action": "submit",
+   "guard": "may_submit",
+   "broken": []
+  },
+  {
+   "workflow": "access",
+   "action": "route",
+   "guard": "system_only",
+   "broken": []
+  },
+  {
+   "workflow": "access",
+   "action": "route",
+   "guard": "status",
+   "broken": [
+    "edges",
+    "lemma_granted_iff_past_provisioning"
+   ]
+  },
+  {
+   "workflow": "access",
+   "action": "approve",
+   "guard": "not_system",
+   "broken": []
+  },
+  {
+   "workflow": "access",
+   "action": "approve",
+   "guard": "status",
+   "broken": [
+    "edges",
+    "lemma_granted_iff_past_provisioning"
+   ]
+  },
+  {
+   "workflow": "access",
+   "action": "approve",
+   "guard": "window_open",
+   "broken": []
+  },
+  {
+   "workflow": "access",
+   "action": "approve",
+   "guard": "approver_role",
+   "broken": []
+  },
+  {
+   "workflow": "access",
+   "action": "approve",
+   "guard": "independent_approver",
+   "broken": [
+    "separation_of_duties"
+   ]
+  },
+  {
+   "workflow": "access",
+   "action": "reject",
+   "guard": "not_system",
+   "broken": []
+  },
+  {
+   "workflow": "access",
+   "action": "reject",
+   "guard": "status",
+   "broken": [
+    "edges",
+    "lemma_granted_iff_past_provisioning",
+    "rejected_never_active"
+   ]
+  },
+  {
+   "workflow": "access",
+   "action": "reject",
+   "guard": "may_reject",
+   "broken": []
+  },
+  {
+   "workflow": "access",
+   "action": "expire",
+   "guard": "system_only",
+   "broken": []
+  },
+  {
+   "workflow": "access",
+   "action": "expire",
+   "guard": "status",
+   "broken": [
+    "edges",
+    "lemma_granted_iff_past_provisioning",
+    "rejected_never_active"
+   ]
+  },
+  {
+   "workflow": "access",
+   "action": "expire",
+   "guard": "lapsed",
+   "broken": []
+  },
+  {
+   "workflow": "access",
+   "action": "amend",
+   "guard": "not_system",
+   "broken": []
+  },
+  {
+   "workflow": "access",
+   "action": "amend",
+   "guard": "status",
+   "broken": []
+  },
+  {
+   "workflow": "access",
+   "action": "amend",
+   "guard": "own_request",
+   "broken": []
+  },
+  {
+   "workflow": "access",
+   "action": "amend",
+   "guard": "amendments_left",
+   "broken": []
+  },
+  {
+   "workflow": "access",
+   "action": "amend",
+   "guard": "permission_changes",
+   "broken": []
+  },
+  {
+   "workflow": "access",
+   "action": "provision",
+   "guard": "not_system",
+   "broken": []
+  },
+  {
+   "workflow": "access",
+   "action": "provision",
+   "guard": "status",
+   "broken": [
+    "edges",
+    "grant_requires_approval",
+    "restricted_needs_security"
+   ]
+  },
+  {
+   "workflow": "access",
+   "action": "provision",
+   "guard": "assistant_role",
+   "broken": [
+    "only_assistant_provisions"
+   ]
+  },
+  {
+   "workflow": "access",
+   "action": "provision",
+   "guard": "approval_fresh",
+   "broken": [
+    "expired_approval_never_used"
+   ]
+  },
+  {
+   "workflow": "access",
+   "action": "provision",
+   "guard": "approval_matches",
+   "broken": [
+    "approval_binding"
+   ]
+  },
+  {
+   "workflow": "access",
+   "action": "provision",
+   "guard": "not_yet_granted",
+   "broken": []
+  },
+  {
+   "workflow": "access",
+   "action": "provision",
+   "guard": "restricted_needs_security",
+   "broken": [
+    "restricted_needs_security"
+   ]
+  },
+  {
+   "workflow": "access",
+   "action": "lapse",
+   "guard": "system_only",
+   "broken": []
+  },
+  {
+   "workflow": "access",
+   "action": "lapse",
+   "guard": "status",
+   "broken": [
+    "edges",
+    "lemma_granted_iff_past_provisioning"
+   ]
+  },
+  {
+   "workflow": "access",
+   "action": "lapse",
+   "guard": "lapsed",
+   "broken": []
+  },
+  {
+   "workflow": "access",
+   "action": "revoke",
+   "guard": "not_system",
+   "broken": []
+  },
+  {
+   "workflow": "access",
+   "action": "revoke",
+   "guard": "status",
+   "broken": [
+    "edges",
+    "lemma_granted_iff_past_provisioning"
+   ]
+  },
+  {
+   "workflow": "access",
+   "action": "revoke",
+   "guard": "security_role",
+   "broken": []
+  },
+  {
+   "workflow": "operations",
+   "action": "request_work",
+   "guard": "not_system",
+   "broken": []
+  },
+  {
+   "workflow": "operations",
+   "action": "request_work",
+   "guard": "status",
+   "broken": [
+    "edges",
+    "independent_inspection",
+    "lemma_inspected_has_inspector",
+    "lemma_started_iff_past_start"
+   ]
+  },
+  {
+   "workflow": "operations",
+   "action": "request_work",
+   "guard": "may_request",
+   "broken": []
+  },
+  {
+   "workflow": "operations",
+   "action": "authorize",
+   "guard": "not_system",
+   "broken": []
+  },
+  {
+   "workflow": "operations",
+   "action": "authorize",
+   "guard": "status",
+   "broken": [
+    "edges",
+    "lemma_inspected_has_inspector",
+    "lemma_started_iff_past_start"
+   ]
+  },
+  {
+   "workflow": "operations",
+   "action": "authorize",
+   "guard": "window_open",
+   "broken": []
+  },
+  {
+   "workflow": "operations",
+   "action": "authorize",
+   "guard": "supervisor_role",
+   "broken": [
+    "lemma_authorized_by_supervisor"
+   ]
+  },
+  {
+   "workflow": "operations",
+   "action": "refuse",
+   "guard": "not_system",
+   "broken": []
+  },
+  {
+   "workflow": "operations",
+   "action": "refuse",
+   "guard": "status",
+   "broken": [
+    "edges",
+    "lemma_inspected_has_inspector",
+    "lemma_started_iff_past_start",
+    "refused_never_starts"
+   ]
+  },
+  {
+   "workflow": "operations",
+   "action": "refuse",
+   "guard": "supervisor_role",
+   "broken": []
+  },
+  {
+   "workflow": "operations",
+   "action": "expire",
+   "guard": "system_only",
+   "broken": []
+  },
+  {
+   "workflow": "operations",
+   "action": "expire",
+   "guard": "status",
+   "broken": [
+    "edges",
+    "lemma_inspected_has_inspector",
+    "lemma_started_iff_past_start",
+    "refused_never_starts"
+   ]
+  },
+  {
+   "workflow": "operations",
+   "action": "expire",
+   "guard": "lapsed",
+   "broken": []
+  },
+  {
+   "workflow": "operations",
+   "action": "isolate",
+   "guard": "not_system",
+   "broken": []
+  },
+  {
+   "workflow": "operations",
+   "action": "isolate",
+   "guard": "status",
+   "broken": [
+    "edges",
+    "lemma_authorized_by_supervisor",
+    "lemma_inspected_has_inspector",
+    "lemma_started_iff_past_start"
+   ]
+  },
+  {
+   "workflow": "operations",
+   "action": "isolate",
+   "guard": "assigned_technician",
+   "broken": []
+  },
+  {
+   "workflow": "operations",
+   "action": "isolate",
+   "guard": "authorization_fresh",
+   "broken": []
+  },
+  {
+   "workflow": "operations",
+   "action": "isolate",
+   "guard": "rig_not_locked",
+   "broken": [
+    "lemma_lock_matches_status",
+    "work_only_when_isolated"
+   ]
+  },
+  {
+   "workflow": "operations",
+   "action": "isolate",
+   "guard": "rig_not_operating",
+   "broken": [
+    "operate_only_when_ready"
+   ]
+  },
+  {
+   "workflow": "operations",
+   "action": "start_work",
+   "guard": "not_system",
+   "broken": []
+  },
+  {
+   "workflow": "operations",
+   "action": "start_work",
+   "guard": "status",
+   "broken": [
+    "edges",
+    "work_requires_authorization"
+   ]
+  },
+  {
+   "workflow": "operations",
+   "action": "start_work",
+   "guard": "assigned_technician",
+   "broken": []
+  },
+  {
+   "workflow": "operations",
+   "action": "start_work",
+   "guard": "authorization_fresh",
+   "broken": [
+    "work_requires_authorization"
+   ]
+  },
+  {
+   "workflow": "operations",
+   "action": "start_work",
+   "guard": "holds_lock",
+   "broken": []
+  },
+  {
+   "workflow": "operations",
+   "action": "start_work",
+   "guard": "rig_de_energized",
+   "broken": []
+  },
+  {
+   "workflow": "operations",
+   "action": "start_work",
+   "guard": "not_yet_started",
+   "broken": []
+  },
+  {
+   "workflow": "operations",
+   "action": "abort",
+   "guard": "not_system",
+   "broken": []
+  },
+  {
+   "workflow": "operations",
+   "action": "abort",
+   "guard": "status",
+   "broken": [
+    "edges",
+    "lemma_inspected_has_inspector",
+    "lemma_lock_matches_status",
+    "lemma_started_iff_past_start",
+    "refused_never_starts",
+    "work_only_when_isolated"
+   ]
+  },
+  {
+   "workflow": "operations",
+   "action": "abort",
+   "guard": "assigned_technician",
+   "broken": []
+  },
+  {
+   "workflow": "operations",
+   "action": "finish_work",
+   "guard": "not_system",
+   "broken": []
+  },
+  {
+   "workflow": "operations",
+   "action": "finish_work",
+   "guard": "status",
+   "broken": [
+    "edges",
+    "lemma_inspected_has_inspector",
+    "lemma_lock_matches_status",
+    "lemma_started_iff_past_start",
+    "no_operation_during_work",
+    "work_only_when_isolated"
+   ]
+  },
+  {
+   "workflow": "operations",
+   "action": "finish_work",
+   "guard": "assigned_technician",
+   "broken": []
+  },
+  {
+   "workflow": "operations",
+   "action": "inspect",
+   "guard": "not_system",
+   "broken": []
+  },
+  {
+   "workflow": "operations",
+   "action": "inspect",
+   "guard": "status",
+   "broken": [
+    "edges",
+    "lemma_lock_matches_status",
+    "lemma_started_iff_past_start",
+    "no_operation_during_work",
+    "work_only_when_isolated"
+   ]
+  },
+  {
+   "workflow": "operations",
+   "action": "inspect",
+   "guard": "inspector_role",
+   "broken": [
+    "independent_inspection"
+   ]
+  },
+  {
+   "workflow": "operations",
+   "action": "inspect",
+   "guard": "independent_inspector",
+   "broken": [
+    "independent_inspection"
+   ]
+  },
+  {
+   "workflow": "operations",
+   "action": "return_to_service",
+   "guard": "not_system",
+   "broken": []
+  },
+  {
+   "workflow": "operations",
+   "action": "return_to_service",
+   "guard": "status",
+   "broken": [
+    "edges",
+    "independent_inspection",
+    "lemma_inspected_has_inspector",
+    "lemma_started_iff_past_start"
+   ]
+  },
+  {
+   "workflow": "operations",
+   "action": "return_to_service",
+   "guard": "supervisor_role",
+   "broken": []
+  },
+  {
+   "workflow": "operations",
+   "action": "return_to_service",
+   "guard": "holds_lock",
+   "broken": []
+  },
+  {
+   "workflow": "operations",
+   "action": "start_operation",
+   "guard": "not_system",
+   "broken": []
+  },
+  {
+   "workflow": "operations",
+   "action": "start_operation",
+   "guard": "operator_role",
+   "broken": []
+  },
+  {
+   "workflow": "operations",
+   "action": "start_operation",
+   "guard": "not_operating",
+   "broken": []
+  },
+  {
+   "workflow": "operations",
+   "action": "start_operation",
+   "guard": "rig_ready",
+   "broken": [
+    "operate_only_when_ready"
+   ]
+  },
+  {
+   "workflow": "operations",
+   "action": "start_operation",
+   "guard": "rig_energized",
+   "broken": [
+    "operate_only_when_ready"
+   ]
+  },
+  {
+   "workflow": "operations",
+   "action": "start_operation",
+   "guard": "rig_not_locked",
+   "broken": [
+    "operate_only_when_ready"
+   ]
+  },
+  {
+   "workflow": "operations",
+   "action": "stop_operation",
+   "guard": "not_system",
+   "broken": []
+  },
+  {
+   "workflow": "operations",
+   "action": "stop_operation",
+   "guard": "operator_role",
+   "broken": []
+  },
+  {
+   "workflow": "operations",
+   "action": "stop_operation",
+   "guard": "is_operating",
+   "broken": []
+  }
+ ]
+}

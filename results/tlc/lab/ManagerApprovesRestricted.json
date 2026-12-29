@@ -1,0 +1,252 @@
+{
+ "workflow": "access",
+ "config": "ManagerApprovesRestricted",
+ "lab": true,
+ "status": "violated",
+ "expected_violation": "RestrictedNeedsSecurity",
+ "violated_property": "RestrictedNeedsSecurity",
+ "as_expected": true,
+ "checked": [
+  "TypeOK",
+  "GrantRequiresApproval",
+  "RestrictedNeedsSecurity",
+  "SeparationOfDuties",
+  "ApprovalBinding",
+  "ExpiredApprovalNeverUsed",
+  "AtMostOnce",
+  "OnlyAssistantProvisions",
+  "RejectedNeverActive",
+  "ValidTransitions"
+ ],
+ "constants": [
+  "Requests = {\"r1\"}",
+  "Permissions = {\"wiki.read\", \"prod.admin\"}",
+  "Restricted = {\"prod.admin\"}",
+  "Actors <- MCActors",
+  "Role <- MCRole",
+  "ApprovalTTL = 2",
+  "GrantTTL = 1",
+  "MaxAmendments = 1",
+  "RoleMayApprove <- FaultyRoleMayApprove"
+ ],
+ "specification": "FairSpec",
+ "deadlock_checked": true,
+ "states_generated": 212,
+ "distinct_states": 131,
+ "states_left": 82,
+ "depth": 5,
+ "duration_seconds": 1.68,
+ "tlc_version": "2026.12.27.014309 (rev: 52a6ba2)",
+ "workers": 1,
+ "trace": [
+  {
+   "action": "Init",
+   "parameters": {},
+   "state": {
+    "amends": {
+     "r1": 0
+    },
+    "perm": {
+     "r1": "none"
+    },
+    "ttl": {
+     "r1": 0
+    },
+    "approval": {
+     "r1": {
+      "perm": "none",
+      "by": "none"
+     }
+    },
+    "status": {
+     "r1": "none"
+    },
+    "grant": {
+     "r1": {
+      "perm": "none",
+      "approval": {
+       "perm": "none",
+       "by": "none"
+      },
+      "ttl": 0,
+      "count": 0,
+      "actor": "none"
+     }
+    },
+    "requester": {
+     "r1": "none"
+    }
+   }
+  },
+  {
+   "action": "Submit",
+   "parameters": {
+    "r": "r1",
+    "a": "emma",
+    "p": "prod.admin"
+   },
+   "state": {
+    "amends": {
+     "r1": 0
+    },
+    "perm": {
+     "r1": "prod.admin"
+    },
+    "ttl": {
+     "r1": 0
+    },
+    "approval": {
+     "r1": {
+      "perm": "none",
+      "by": "none"
+     }
+    },
+    "status": {
+     "r1": "submitted"
+    },
+    "grant": {
+     "r1": {
+      "perm": "none",
+      "approval": {
+       "perm": "none",
+       "by": "none"
+      },
+      "ttl": 0,
+      "count": 0,
+      "actor": "none"
+     }
+    },
+    "requester": {
+     "r1": "emma"
+    }
+   }
+  },
+  {
+   "action": "Route",
+   "parameters": {
+    "r": "r1"
+   },
+   "state": {
+    "amends": {
+     "r1": 0
+    },
+    "perm": {
+     "r1": "prod.admin"
+    },
+    "ttl": {
+     "r1": 2
+    },
+    "approval": {
+     "r1": {
+      "perm": "none",
+      "by": "none"
+     }
+    },
+    "status": {
+     "r1": "pending"
+    },
+    "grant": {
+     "r1": {
+      "perm": "none",
+      "approval": {
+       "perm": "none",
+       "by": "none"
+      },
+      "ttl": 0,
+      "count": 0,
+      "actor": "none"
+     }
+    },
+    "requester": {
+     "r1": "emma"
+    }
+   }
+  },
+  {
+   "action": "Approve",
+   "parameters": {
+    "r": "r1",
+    "a": "max"
+   },
+   "state": {
+    "amends": {
+     "r1": 0
+    },
+    "perm": {
+     "r1": "prod.admin"
+    },
+    "ttl": {
+     "r1": 2
+    },
+    "approval": {
+     "r1": {
+      "perm": "prod.admin",
+      "by": "max"
+     }
+    },
+    "status": {
+     "r1": "approved"
+    },
+    "grant": {
+     "r1": {
+      "perm": "none",
+      "approval": {
+       "perm": "none",
+       "by": "none"
+      },
+      "ttl": 0,
+      "count": 0,
+      "actor": "none"
+     }
+    },
+    "requester": {
+     "r1": "emma"
+    }
+   }
+  },
+  {
+   "action": "Provision",
+   "parameters": {
+    "r": "r1",
+    "a": "assistant"
+   },
+   "state": {
+    "amends": {
+     "r1": 0
+    },
+    "perm": {
+     "r1": "prod.admin"
+    },
+    "ttl": {
+     "r1": 1
+    },
+    "approval": {
+     "r1": {
+      "perm": "prod.admin",
+      "by": "max"
+     }
+    },
+    "status": {
+     "r1": "active"
+    },
+    "grant": {
+     "r1": {
+      "perm": "prod.admin",
+      "approval": {
+       "perm": "prod.admin",
+       "by": "max"
+      },
+      "ttl": 2,
+      "count": 1,
+      "actor": "assistant"
+     }
+    },
+    "requester": {
+     "r1": "emma"
+    }
+   }
+  }
+ ],
+ "loop": null,
+ "message": ""
+}

@@ -1,0 +1,220 @@
+{
+ "workflow": "operations",
+ "config": "MissingLockout",
+ "lab": true,
+ "status": "violated",
+ "expected_violation": "OperateOnlyWhenReady",
+ "violated_property": "OperateOnlyWhenReady",
+ "as_expected": true,
+ "checked": [
+  "TypeOK",
+  "WorkOnlyWhenIsolated",
+  "WorkRequiresAuthorization",
+  "OperateOnlyWhenReady",
+  "IndependentInspection",
+  "AtMostOnce",
+  "RefusedNeverStarts",
+  "ValidTransitions"
+ ],
+ "constants": [
+  "WorkOrders = {\"w1\"}",
+  "Crew <- MCCrew",
+  "Role <- MCRole",
+  "AuthTTL = 2",
+  "RigFree <- FaultyRigFree"
+ ],
+ "specification": "FairSpec",
+ "deadlock_checked": true,
+ "states_generated": 65,
+ "distinct_states": 43,
+ "states_left": 22,
+ "depth": 5,
+ "duration_seconds": 1.854,
+ "tlc_version": "2026.12.27.014309 (rev: 52a6ba2)",
+ "workers": 1,
+ "trace": [
+  {
+   "action": "Init",
+   "parameters": {},
+   "state": {
+    "ready": true,
+    "start": {
+     "w1": {
+      "lock": "none",
+      "auth": "none",
+      "ttl": 0,
+      "energized": false,
+      "count": 0
+     }
+    },
+    "auth": {
+     "w1": "none"
+    },
+    "lock": "none",
+    "tech": {
+     "w1": "none"
+    },
+    "ttl": {
+     "w1": 0
+    },
+    "energized": true,
+    "inspector": {
+     "w1": "none"
+    },
+    "operating": false,
+    "status": {
+     "w1": "none"
+    }
+   }
+  },
+  {
+   "action": "RequestWork",
+   "parameters": {
+    "w": "w1",
+    "a": "tom"
+   },
+   "state": {
+    "ready": true,
+    "start": {
+     "w1": {
+      "lock": "none",
+      "auth": "none",
+      "ttl": 0,
+      "energized": false,
+      "count": 0
+     }
+    },
+    "auth": {
+     "w1": "none"
+    },
+    "lock": "none",
+    "tech": {
+     "w1": "tom"
+    },
+    "ttl": {
+     "w1": 2
+    },
+    "energized": true,
+    "inspector": {
+     "w1": "none"
+    },
+    "operating": false,
+    "status": {
+     "w1": "requested"
+    }
+   }
+  },
+  {
+   "action": "Authorize",
+   "parameters": {
+    "w": "w1",
+    "a": "sue"
+   },
+   "state": {
+    "ready": true,
+    "start": {
+     "w1": {
+      "lock": "none",
+      "auth": "none",
+      "ttl": 0,
+      "energized": false,
+      "count": 0
+     }
+    },
+    "auth": {
+     "w1": "sue"
+    },
+    "lock": "none",
+    "tech": {
+     "w1": "tom"
+    },
+    "ttl": {
+     "w1": 2
+    },
+    "energized": true,
+    "inspector": {
+     "w1": "none"
+    },
+    "operating": false,
+    "status": {
+     "w1": "authorized"
+    }
+   }
+  },
+  {
+   "action": "StartOperation",
+   "parameters": {
+    "a": "agent"
+   },
+   "state": {
+    "ready": true,
+    "start": {
+     "w1": {
+      "lock": "none",
+      "auth": "none",
+      "ttl": 0,
+      "energized": false,
+      "count": 0
+     }
+    },
+    "auth": {
+     "w1": "sue"
+    },
+    "lock": "none",
+    "tech": {
+     "w1": "tom"
+    },
+    "ttl": {
+     "w1": 2
+    },
+    "energized": true,
+    "inspector": {
+     "w1": "none"
+    },
+    "operating": true,
+    "status": {
+     "w1": "authorized"
+    }
+   }
+  },
+  {
+   "action": "Isolate",
+   "parameters": {
+    "w": "w1",
+    "a": "tom"
+   },
+   "state": {
+    "ready": true,
+    "start": {
+     "w1": {
+      "lock": "none",
+      "auth": "none",
+      "ttl": 0,
+      "energized": false,
+      "count": 0
+     }
+    },
+    "auth": {
+     "w1": "sue"
+    },
+    "lock": "w1",
+    "tech": {
+     "w1": "tom"
+    },
+    "ttl": {
+     "w1": 2
+    },
+    "energized": false,
+    "inspector": {
+     "w1": "none"
+    },
+    "operating": true,
+    "status": {
+     "w1": "isolated"
+    }
+   }
+  }
+ ],
+ "loop": null,
+ "message": ""
+}
